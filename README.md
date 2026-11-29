@@ -44,14 +44,14 @@ The installer creates:
 - `~/.config/cameracut/` — watcher, converter, settings
 - `~/.cut-out/` — `queue/`, `sent/`, `failed/`
 - `~/.config/tracedraw/macros/frmCameraCut.gms` — loaded by TraceDraw
-- `~/Desktop/CameraCut D24 VBA/` — `.gms`, `.bas`, `.frm`
+- `~/.config/cameracut/vba/` — `.gms`, `.bas`, `.frm` (fallback)
 - `~/.config/autostart/cameracut-watch.desktop`
 - `~/Desktop/Start CameraCut Watcher.desktop`
 
 Start TraceDraw and run **Tools > Macros > Run Macro... > ShowCameraCut**.
 
 If the macro is not listed, load `frmCameraCut.gms` manually from
-`~/Desktop/CameraCut D24 VBA/`.
+`~/.config/cameracut/vba/`.
 
 ## Workflow
 

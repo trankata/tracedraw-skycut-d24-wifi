@@ -49,7 +49,7 @@ cp -a "$FILES/vendor/svgelements" "$CFG/vendor/"
 
 # VBA project and its source files.
 TRACE_MACROS="$HOME_DIR/.config/tracedraw/macros"
-VBA_DIR="$DESKTOP_DIR/CameraCut D24 VBA"
+VBA_DIR="$CFG/vba"
 mkdir -p "$VBA_DIR" "$TRACE_MACROS"
 cp "$FILES/frmCameraCut.gms" "$VBA_DIR/frmCameraCut.gms"
 cp "$FILES/frmCameraCut.gms" "$TRACE_MACROS/frmCameraCut.gms"
@@ -98,7 +98,7 @@ Installed:
   watcher     $CFG/d24_watch.py
   config      $CFG/watch.json
   queue       $CUT/queue
-  VBA files   $VBA_DIR
+  VBA files   $VBA_DIR (fallback)
   macro       $TRACE_MACROS/frmCameraCut.gms
   converter   $CFG/d24_svg.py (standalone, no Inkscape)
 

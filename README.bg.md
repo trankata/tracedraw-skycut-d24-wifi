@@ -49,7 +49,7 @@ chmod +x install.sh
 - `~/.cut-out/queue`, `~/.cut-out/sent`, `~/.cut-out/failed`
 - `~/.config/autostart/cameracut-watch.desktop`
 - `~/Desktop/Start CameraCut Watcher.desktop`
-- `~/Desktop/CameraCut D24 VBA/` с VBA файловете
+- `~/.config/cameracut/vba/` с VBA файловете
 
 Watcher-ът се стартира веднага. При следващ login ще тръгва сам.
 
@@ -62,7 +62,7 @@ Watcher-ът се стартира веднага. При следващ login �
 2. **Tools > Macros > Run Macro...** → `ShowCameraCut`
 
 Ако не се появи, зареди ръчно от
-`~/Desktop/CameraCut D24 VBA/frmCameraCut.gms`.
+`~/.config/cameracut/vba/frmCameraCut.gms`.
 
 Ако `.gms` не се зареди, зареди двата файла заедно:
 
@@ -195,7 +195,7 @@ Watcher-ът и конверторът merge-ват `watch.json` + `form.json`, 
 - маха `~/.config/cameracut`, `~/.cut-out`;
 - маха autostart и Desktop launcher;
 - маха макроса от `~/.config/tracedraw/macros`;
-- маха `~/Desktop/CameraCut D24 VBA`;
+- маха `~/.config/cameracut/vba`;
 - маха стария Inkscape extension и `d24-send`;
 - чисти само CameraCut записите от TraceDraw `settings.json`
   (прави backup на файла).
