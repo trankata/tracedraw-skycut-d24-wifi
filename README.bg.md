@@ -198,7 +198,8 @@ Watcher-ът и конверторът merge-ват `watch.json` + `form.json`, 
 - маха autostart и Desktop launcher;
 - маха макроса от `~/.config/tracedraw/macros`;
 - маха `~/.config/cameracut/vba`;
-- маха стария Inkscape extension и `d24-send`;
+- маха стария `d24-send`;
+- **не пипа** Inkscape плъгините (`cameracut_d24`, `skycut_v5_*`);
 - чисти само CameraCut записите от TraceDraw `settings.json`
   (прави backup на файла).
 

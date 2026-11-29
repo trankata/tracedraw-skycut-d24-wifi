@@ -117,8 +117,9 @@ or log out and back in.
 ./uninstall.sh
 ```
 
-It removes the watcher, config, autostart, macro, desktop launchers and
-old Inkscape extensions, but keeps this repository.
+It removes the watcher, config, autostart, macro and desktop launchers,
+but keeps this repository. It does **not** touch the Inkscape extensions
+(`cameracut_d24`, `skycut_v5_*`), which are used separately in Inkscape.
 
 ## Limitations
 
