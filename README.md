@@ -13,7 +13,7 @@ the job over WiFi.
 - TraceDraw VBA form with **Add marks**, **Remove marks** and **Send D24**.
 - `Mark` / `Cut` / `Print` layer workflow.
 - Black in `Cut` = **P0** (crease); other colours = **P1** (cut).
-- **Red P1 is always cut last**; other P1 outlines are inner-first.
+- **All colours except black are P1**; only **red** is special: red P1 is always cut last. Green, blue, etc. are ordinary P1 (inner-first).
 - L-shaped registration marks + direction triangle.
 - Standalone SVG -> D24 HPGL converter (no Inkscape, no `inkex`).
 - Watcher: `~/.cut-out/queue` -> WiFi TCP `host:8080`.

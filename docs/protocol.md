@@ -74,8 +74,9 @@ can scan the marks but cut at the wrong place.
 - `Cut` layer only; `Print` is ignored for cutting.
 - Black (`#000000`, `black`, `rgb(0,0,0)`) -> P0, emitted first.
 - Any other stroke/fill colour -> P1.
-- **Red** (`#ff0000`, `red`, `rgb(255,0,0)`) -> P1, emitted **last**;
-  other P1 outlines are ordered inner-first.
+- **All colours except black are P1**.
+- **Red** (`#ff0000`, `red`, `rgb(255,0,0)`) -> P1, emitted **last**.
+- Green, blue and every other P1 colour are ordinary: inner-first, before red.
 - `Mark` layer supplies the `TB25` box; the direction triangle (`TMark`)
   is excluded from the box.
 - Closed P1 outlines get the overcut tail; open P1 paths are not closed.
