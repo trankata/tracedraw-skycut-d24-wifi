@@ -34,9 +34,7 @@ rm -f "$LAUNCHER"
 rm -f "$MACRO"
 rm -rf "$VBA_DIR"
 
-# Older versions of this project.
-rm -rf "$HOME_DIR/.config/inkscape/extensions/cameracut_d24"
-rm -f "$HOME_DIR/.config/inkscape/extensions/skycut_v5_fixed.py"       "$HOME_DIR/.config/inkscape/extensions/skycut_v5_fixed.inx"       "$HOME_DIR/.config/inkscape/extensions/skycut_v5_eng.py"       "$HOME_DIR/.config/inkscape/extensions/skycut_v5_eng.inx"       "$HOME_DIR/.config/inkscape/extensions/skycut_v5_fixed_backup_20261125_080745.py"       "$HOME_DIR/.config/inkscape/extensions/skycut_v5_eng_output.hpgl"
+# Older helper; leave Inkscape extensions alone.
 rm -f "$HOME_DIR/.local/bin/d24-send"
 rm -f "$HOME_DIR/.config/systemd/user/cameracut-watch.service"
 rm -f "$HOME_DIR/.config/systemd/user/default.target.wants/cameracut-watch.service"
