@@ -209,3 +209,8 @@ Watcher-ът и конверторът merge-ват `watch.json` + `form.json`, 
 - `.gms` проектът е готов за зареждане; `.bas` + `.frm` са резервен вариант.
 - VBA използва `Environ("HOME")`, така че работи при различен потребител.
 - `Send D24` не изисква терминал, Export диалог или Inkscape.
+
+## Лиценз
+
+GPL-3.0 — виж [LICENSE](LICENSE). Вграденият `svgelements` е MIT; виж
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
