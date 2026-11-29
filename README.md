@@ -1,4 +1,6 @@
-# CameraCut D24
+# TraceDraw extension for SkyCut D24 WiFi
+
+**CameraCut D24** is the internal name of the add-on.
 
 A Linux workflow for cutting and creasing on a **SkyCut D24** with
 [TraceDraw](https://github.com/tracedraw/tracedraw). It adds the pieces
