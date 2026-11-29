@@ -8,4 +8,4 @@
 - Bundled at `files/vendor/svgelements/`; its license is in
   `files/vendor/svgelements/LICENSE`.
 
-The project's own code is MIT (see `LICENSE`).
+The project's own code is GPL-3.0 (see `LICENSE`).

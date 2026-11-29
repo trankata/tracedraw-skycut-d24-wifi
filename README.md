@@ -135,7 +135,7 @@ See [docs/protocol.md](docs/protocol.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Bundled `svgelements` is MIT; see
+GPL-3.0 — see [LICENSE](LICENSE). Bundled `svgelements` is MIT; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This project is not affiliated with TraceDraw or SkyCut.
