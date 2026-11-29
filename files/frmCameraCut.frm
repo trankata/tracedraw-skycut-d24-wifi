@@ -1,0 +1,220 @@
+VERSION 5.00
+Begin VB.Form frmCameraCut
+   Caption         =   "CameraCut D24"
+   ClientHeight    =   7200
+   ClientLeft      =   120
+   ClientTop       =   465
+   ClientWidth     =   7800
+   Begin VB.TextBox txtKnife
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   1
+      Top             =   240
+      Width           =   1200
+   End
+   Begin VB.Label lblKnife
+      Caption         =   "Knife offset (mm)"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   0
+      Top             =   240
+      Width           =   2000
+   End
+   Begin VB.TextBox txtOvercut
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   3
+      Top             =   600
+      Width           =   1200
+   End
+   Begin VB.Label lblOvercut
+      Caption         =   "Overcut (mm)"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   2
+      Top             =   600
+      Width           =   2000
+   End
+   Begin VB.TextBox txtDist
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   5
+      Top             =   960
+      Width           =   1200
+   End
+   Begin VB.Label lblDist
+      Caption         =   "Mark distance (mm)"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   4
+      Top             =   960
+      Width           =   2000
+   End
+   Begin VB.TextBox txtArm
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   7
+      Top             =   1320
+      Width           =   1200
+   End
+   Begin VB.Label lblArm
+      Caption         =   "L arm (mm)"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   6
+      Top             =   1320
+      Width           =   2000
+   End
+   Begin VB.TextBox txtThick
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   9
+      Top             =   1680
+      Width           =   1200
+   End
+   Begin VB.Label lblThick
+      Caption         =   "Line thickness (mm)"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   8
+      Top             =   1680
+      Width           =   2000
+   End
+   Begin VB.TextBox txtTri
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   11
+      Top             =   2040
+      Width           =   1200
+   End
+   Begin VB.Label lblTri
+      Caption         =   "Triangle (mm)"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   10
+      Top             =   2040
+      Width           =   2000
+   End
+   Begin VB.TextBox txtHost
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   13
+      Top             =   2520
+      Width           =   2400
+   End
+   Begin VB.Label lblHost
+      Caption         =   "D24 IP"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   12
+      Top             =   2520
+      Width           =   2000
+   End
+   Begin VB.TextBox txtPort
+      Height          =   285
+      Left            =   2280
+      TabIndex        =   15
+      Top             =   2880
+      Width           =   1200
+   End
+   Begin VB.Label lblPort
+      Caption         =   "Port"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   14
+      Top             =   2880
+      Width           =   2000
+   End
+   Begin VB.CommandButton cmdMarks
+      Caption         =   "Add marks"
+      Height          =   375
+      Left            =   240
+      TabIndex        =   19
+      Top             =   5400
+      Width           =   1800
+   End
+   Begin VB.CommandButton cmdRemove
+      Caption         =   "Remove marks"
+      Height          =   375
+      Left            =   2280
+      TabIndex        =   20
+      Top             =   5400
+      Width           =   1800
+   End
+   Begin VB.CommandButton cmdApply
+      Caption         =   "Save settings"
+      Height          =   375
+      Left            =   240
+      TabIndex        =   16
+      Top             =   5880
+      Width           =   1800
+   End
+   Begin VB.CommandButton cmdSend
+      Caption         =   "Send D24"
+      Height          =   375
+      Left            =   2280
+      TabIndex        =   17
+      Top             =   5880
+      Width           =   1800
+   End
+   Begin VB.CommandButton cmdClose
+      Caption         =   "Close"
+      Height          =   375
+      Left            =   4320
+      TabIndex        =   18
+      Top             =   5880
+      Width           =   1200
+   End
+End
+Attribute VB_Name = "frmCameraCut"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Private Sub UserForm_Initialize()
+    txtKnife.Text = "0.30"
+    txtOvercut.Text = "1.00"
+    txtDist.Text = "1"
+    txtArm.Text = "10"
+    txtThick.Text = "1"
+    txtTri.Text = "3"
+    txtHost.Text = "192.168.0.233"
+    txtPort.Text = "8080"
+End Sub
+
+Private Sub cmdApply_Click()
+    Dim fso As Object, f As Object
+    Dim home As String
+    home = Environ("HOME")
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set f = fso.CreateTextFile(home & "/.config/cameracut/form.json", True)
+    f.Write "{""host"":""" & txtHost.Text & """,""port"":" & txtPort.Text & ",""knife"":" & txtKnife.Text & ",""overcut"":" & txtOvercut.Text & "}"
+    f.Close
+End Sub
+
+Private Sub cmdSend_Click()
+    Dim name As String, tmp As String
+    Dim home As String
+    Dim l As Object, cut As Object
+    home = Environ("HOME")
+    For Each l In ActivePage.Layers
+        If l.Name = "Cut" Then Set cut = l: cut.Printable = True
+    Next l
+    name = home & "/.cut-out/queue/job-" & Format(Now, "yyyymmdd-hhnnss") & ".svg"
+    tmp = name & ".tmp.svg"
+    ActiveDocument.Export tmp, "SVG"
+    CreateObject("Scripting.FileSystemObject").MoveFile tmp, name
+    cut.Printable = False
+End Sub
+
+Private Sub cmdMarks_Click()
+    AddCameraCutMarks CDbl(txtDist.Text), CDbl(txtArm.Text), CDbl(txtThick.Text), CDbl(txtTri.Text)
+End Sub
+
+Private Sub cmdRemove_Click()
+    RemoveCameraCutMarks
+End Sub
+
+Private Sub cmdClose_Click()
+    Unload Me
+End Sub

@@ -1,0 +1,211 @@
+# CameraCut D24 — чиста инсталация
+
+Linux пакет за **SkyCut D24** (WiFi, TCP порт 8080) с **TraceDraw**.
+Конверторът е **standalone Python** — **не е нужен Inkscape**.
+
+## Какво има в папката
+
+```
+cameracut-d24/
+├── install.sh                 инсталатор за текущия потребител
+├── README.md                  този файл
+└── files/
+    ├── frmCameraCut.gms       готов VBA проект (най-лесен за зареждане)
+    ├── CameraCutMacros.bas    VBA модул (резервен вариант)
+    ├── frmCameraCut.frm       VBA форма (резервен вариант)
+    ├── d24_watch.py           watcher: queue -> WiFi
+    ├── d24_watch_loop.sh      watcher с автоматичен рестарт
+    ├── d24_svg.py             standalone SVG -> D24 HPGL
+    ├── vendor/svgelements/    pure-Python SVG parser (вграден)
+    └── watch.json             настройки по подразбиране
+```
+
+## Изисквания
+
+- Linux
+- **TraceDraw 0.53+**
+- Python 3
+- D24 и компютърът в една WiFi мрежа
+
+**Inkscape не е нужен.**
+
+## Инсталация
+
+1. Копирай папката на новия компютър.
+2. Отвори терминал в нея и пусни:
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+Инсталаторът създава:
+
+- `~/.config/cameracut/d24_watch.py`
+- `~/.config/cameracut/d24_svg.py`
+- `~/.config/cameracut/vendor/svgelements/`
+- `~/.config/cameracut/d24_watch_loop.sh`
+- `~/.config/cameracut/watch.json`
+- `~/.cut-out/queue`, `~/.cut-out/sent`, `~/.cut-out/failed`
+- `~/.config/autostart/cameracut-watch.desktop`
+- `~/Desktop/Start CameraCut Watcher.desktop`
+- `~/Desktop/CameraCut D24 VBA/` с VBA файловете
+
+Watcher-ът се стартира веднага. При следващ login ще тръгва сам.
+
+## Зареждане на макроса в TraceDraw
+
+Инсталаторът копира `frmCameraCut.gms` в `~/.config/tracedraw/macros/`,
+затова TraceDraw го зарежда при старт.
+
+1. Стартирай TraceDraw.
+2. **Tools > Macros > Run Macro...** → `ShowCameraCut`
+
+Ако не се появи, зареди ръчно от
+`~/Desktop/CameraCut D24 VBA/frmCameraCut.gms`.
+
+Ако `.gms` не се зареди, зареди двата файла заедно:
+
+- `CameraCutMacros.bas`
+- `frmCameraCut.frm`
+
+Формата е **modeless** — може да работиш по чертежа, докато е отворена.
+
+## Работа
+
+Формата има:
+
+- Knife offset
+- Overcut
+- Mark distance (по подразбиране **1 mm**)
+- L arm (10 mm)
+- Line thickness (1 mm)
+- Triangle (по подразбиране **3 mm**)
+- D24 IP / Port
+- **Save settings**
+- **Add marks**
+- **Remove marks**
+- **Send D24**
+- **Close**
+
+### Слоеве
+
+- **Mark** — най-отгоре; маркери, печата се, не се реже.
+- **Cut** — под Mark; реже се. Може да съдържа:
+  - черно = **P0** (crease)
+  - други цветове = **P1** (cut)
+- **Print** — най-отдолу; печата се, **не** се реже.
+
+`Add marks` създава липсващите слоеве и L-марките. `Send D24` изнася само
+`Cut` + `TB25` от `Mark`; `Print` не влиза в job-а.
+
+### Send D24
+
+1. Настрой стойностите.
+2. **Save settings** — записва host/port/knife/overcut в `~/.config/cameracut/form.json` (override).
+3. **Add marks**, ако ти трябват маркери.
+4. **Send D24** — временно прави `Cut` printable, експортва SVG в
+   `~/.cut-out/queue` и после връща `Cut` non-printable.
+5. Watcher-ът го конвертира и го праща на D24 по WiFi.
+
+## Watcher и конвертор
+
+- Следи `~/.cut-out/queue`.
+- `.svg` -> `d24_svg.py` -> `.d24` -> TCP 8080.
+- VBA експортва първо като `.tmp.svg` и после го преименува; watcher-ът
+  игнорира `.tmp.` файловете.
+- `.d24` -> праща директно.
+- Успешните отиват в `~/.cut-out/sent/`.
+- Грешките отиват в `~/.cut-out/failed/`.
+- Лог: `~/.cut-out/watch.log`.
+- Статус: `~/.cut-out/status.json`.
+- При успех/грешка има desktop notification (ако `notify-send` е наличен).
+- При неуспешно свързване прави до 3 опита; частично изпратен job не се
+  повтаря, за да не се изреже два пъти.
+
+Конверторът е pure Python (`svgelements` е вграден) и **не вика Inkscape**.
+
+Ако watcher-ът не работи:
+
+- двоен клик на **Start CameraCut Watcher** на Desktop, или
+- излез/влез в сесията (autostart).
+
+## Настройки
+
+`~/.config/cameracut/watch.json` (пълният конфиг):
+
+```json
+{
+  "host": "192.168.0.233",
+  "port": 8080,
+  "knife": 0.30,
+  "overcut": 1.00,
+  "compensation": "miter",
+  "crease_force": 40,
+  "crease_speed": 7,
+  "cut_force": 55,
+  "cut_speed": 7
+}
+```
+
+Може да се редактира ръчно.
+
+VBA формата пише само `~/.config/cameracut/form.json` с host/port/knife/overcut.
+Watcher-ът и конверторът merge-ват `watch.json` + `form.json`, така че
+`queue`, `compensation` и силите **не се губят**.
+
+## Проблеми
+
+**Нищо не тръгва след Send D24**
+- Watcher-ът не работи: пусни **Start CameraCut Watcher**.
+- Виж `~/.cut-out/watch.log`.
+- Виж `~/.cut-out/queue` — ако файлът е там, watcher-ът не го обработва.
+
+**Файлът отива в failed**
+- Няма слой `Cut` или е празен.
+- Конверторът не намира пътища в `Cut`.
+- Виж последния ред в `~/.cut-out/watch.log`.
+
+**D24 не мърда**
+- Провери IP/порт: `192.168.0.233:8080`.
+- Провери, че D24 е в същата мрежа и е в режим за WiFi/HPGL.
+- TCP тест:
+  ```bash
+  python3 -c "import socket; s=socket.create_connection(('192.168.0.233',8080),5); print('OK'); s.close()"
+  ```
+
+**Формата блокира TraceDraw**
+- Трябва да е `Show 0` (modeless); ако ползваш стар `.gms`, зареди новия.
+
+**Маркерите са огромни**
+- VBA работи в мм след `ActiveDocument.Unit = cdrMillimeter`.
+- Ако ползваш стар проект, зареди новия `.gms`.
+
+## Деинсталация
+
+От папката на инсталатора:
+
+```bash
+./uninstall.sh
+```
+
+Скриптът:
+
+- спира watcher-а;
+- маха `~/.config/cameracut`, `~/.cut-out`;
+- маха autostart и Desktop launcher;
+- маха макроса от `~/.config/tracedraw/macros`;
+- маха `~/Desktop/CameraCut D24 VBA`;
+- маха стария Inkscape extension и `d24-send`;
+- чисти само CameraCut записите от TraceDraw `settings.json`
+  (прави backup на файла).
+
+**Не** изтрива папката на инсталатора и ZIP-а.
+
+След това рестартирай TraceDraw.
+
+## Забележки
+
+- `.gms` проектът е готов за зареждане; `.bas` + `.frm` са резервен вариант.
+- VBA използва `Environ("HOME")`, така че работи при различен потребител.
+- `Send D24` не изисква терминал, Export диалог или Inkscape.

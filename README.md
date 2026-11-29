@@ -1,0 +1,141 @@
+# CameraCut D24
+
+A Linux workflow for cutting and creasing on a **SkyCut D24** with
+[TraceDraw](https://github.com/tracedraw/tracedraw). It adds the pieces
+TraceDraw's built-in TraceCut does not provide for this machine: P0/P1
+colour handling, a `TB25` registration box from real marks, and sending
+the job over WiFi.
+
+**Status:** experimental. Tested against one D24. Use scrap material first.
+
+## What it does
+
+- TraceDraw VBA form with **Add marks**, **Remove marks** and **Send D24**.
+- `Mark` / `Cut` / `Print` layer workflow.
+- Black in `Cut` = **P0** (crease); other colours = **P1** (cut).
+- L-shaped registration marks + direction triangle.
+- Standalone SVG -> D24 HPGL converter (no Inkscape, no `inkex`).
+- Watcher: `~/.cut-out/queue` -> WiFi TCP `host:8080`.
+- Atomic VBA export, retry on failed connect, `status.json`, desktop
+  notifications.
+- `install.sh` / `uninstall.sh`.
+
+## Requirements
+
+- Linux (desktop)
+- Python **3.8+**
+- TraceDraw **0.53+**
+- `flock`, `pgrep` (util-linux / procps)
+- SkyCut D24 reachable on the local network
+
+Inkscape is **not** required.
+
+## Install
+
+```bash
+git clone <your-repo-url> cameracut-d24
+cd cameracut-d24
+chmod +x install.sh uninstall.sh
+./install.sh
+```
+
+The installer creates:
+
+- `~/.config/cameracut/` — watcher, converter, settings
+- `~/.cut-out/` — `queue/`, `sent/`, `failed/`
+- `~/.config/tracedraw/macros/frmCameraCut.gms` — loaded by TraceDraw
+- `~/Desktop/CameraCut D24 VBA/` — `.gms`, `.bas`, `.frm`
+- `~/.config/autostart/cameracut-watch.desktop`
+- `~/Desktop/Start CameraCut Watcher.desktop`
+
+Start TraceDraw and run **Tools > Macros > Run Macro... > ShowCameraCut**.
+
+If the macro is not listed, load `frmCameraCut.gms` manually from
+`~/Desktop/CameraCut D24 VBA/`.
+
+## Workflow
+
+1. Put cut paths on a layer named **`Cut`**.
+2. Put print-only artwork on **`Print`**.
+3. Use **Add marks** to create the `Mark` layer.
+4. **Save settings** (writes `~/.config/cameracut/form.json`).
+5. **Send D24**.
+
+The watcher converts the SVG and sends it to the D24.
+
+### Layers and colours
+
+| Layer | Behaviour |
+|---|---|
+| `Mark` | printed, not cut; gives `TB25` |
+| `Cut` | cut; black = P0, other colours = P1 |
+| `Print` | printed, not cut |
+
+`Add marks` refuses to overwrite existing marks. Use **Remove marks**
+first if you want new ones.
+
+## Configuration
+
+`~/.config/cameracut/watch.json` — full settings:
+
+```json
+{
+  "host": "192.168.0.233",
+  "port": 8080,
+  "knife": 0.30,
+  "overcut": 1.00,
+  "compensation": "miter",
+  "crease_force": 40,
+  "crease_speed": 7,
+  "cut_force": 55,
+  "cut_speed": 7,
+  "settle": 1.0,
+  "retries": 3,
+  "retry_delay": 2.0
+}
+```
+
+`~/.config/cameracut/form.json` — overrides written by the VBA form
+(`host`, `port`, `knife`, `overcut`). The watcher merges both files, so
+the rest of the settings are kept.
+
+## Watcher
+
+- `.svg` -> `d24_svg.py` -> `.d24` -> TCP.
+- `.d24` -> sent as is.
+- Successful jobs go to `~/.cut-out/sent/`; failures to
+  `~/.cut-out/failed/`.
+- Log: `~/.cut-out/watch.log`; last status: `~/.cut-out/status.json`.
+
+If the watcher is not running, double-click **Start CameraCut Watcher**
+or log out and back in.
+
+## Uninstall
+
+```bash
+./uninstall.sh
+```
+
+It removes the watcher, config, autostart, macro, desktop launchers and
+old Inkscape extensions, but keeps this repository.
+
+## Limitations
+
+- One active page per **Send**.
+- Text and bitmaps in `Cut` are not converted to curves.
+- TraceCut itself cannot emit P0/P1 or a second tool; this project uses
+  its own D24 encoder instead.
+- The D24 protocol has no acknowledgement; "sent" does not mean "cut
+  finished".
+- One job at a time; the watcher waits 2 s after a send.
+
+## Protocol notes
+
+See [docs/protocol.md](docs/protocol.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Bundled `svgelements` is MIT; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+This project is not affiliated with TraceDraw or SkyCut.

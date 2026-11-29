@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: bash -n install.sh uninstall.sh files/d24_watch_loop.sh
+      - name: Python syntax
+        run: python3 -m py_compile files/d24_watch.py files/d24_svg.py
+      - name: Vendored svgelements imports
+        run: python3 -c "import sys; sys.path.insert(0, 'files/vendor'); import svgelements; print(svgelements.__name__)"

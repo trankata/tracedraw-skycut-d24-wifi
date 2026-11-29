@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.bak*
+*.bak_*
+.cut-out/
+testhome*/
+CameraCut_preclean*
+*.zip
+.venv/
+pydeps/
