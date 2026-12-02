@@ -815,6 +815,10 @@ def convert(svg_path, out_path, cfg):
     if knife > 0:
         for c in cuts:
             if not c['tip_closed']:
+                # Open cuts (slits): lead the axis in and out by b so the
+                # tip traverses the full line. No overcut for an open path.
+                if knife_mode == 'pivot':
+                    c['pts'] = pivot_path(c['tip_pts'], False, knife, corner_angle)
                 continue
             if knife_mode == 'pivot':
                 pts = pivot_path(c['tip_pts'], c['tip_closed'], knife, corner_angle)

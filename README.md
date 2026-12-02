@@ -107,6 +107,10 @@ axis on an arc of that radius around each corner. Other modes:
 `"offset"` (old full contour offset), `"ear"` (heuristic), `"none"`.
 `corner_angle` is the minimum turn in degrees.
 
+Open P1 slits (straight lines) get a **lead-in/out** of `knife` at both ends so
+the tip reaches the end. They get **no overcut**, and their length stays
+nominal: a 20 mm slit stays 20 mm.
+
 `use_machine_fs: true` sends no `FS`/`VS`; the cutter uses its own force and
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
