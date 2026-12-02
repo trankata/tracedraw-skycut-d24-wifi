@@ -805,7 +805,7 @@ def convert(svg_path, out_path, cfg):
 
     knife = float(cfg.get('knife', 0.30))
     overcut = float(cfg.get('overcut', 1.0))
-    corner_only = bool(cfg.get('corner_only', True))
+    knife_mode = str(cfg.get('knife_mode', 'pivot')).lower()
     corner_angle = float(cfg.get('corner_angle', 30.0))
     for c in cuts:
         c['orig_pts'] = list(c['pts'])
@@ -816,11 +816,15 @@ def convert(svg_path, out_path, cfg):
         for c in cuts:
             if not c['tip_closed']:
                 continue
-            if corner_only:
-                pts = add_corner_ears(c['tip_pts'], True, knife, corner_angle)
-            else:
+            if knife_mode == 'pivot':
+                pts = pivot_path(c['tip_pts'], c['tip_closed'], knife, corner_angle)
+            elif knife_mode == 'ear':
+                pts = add_corner_ears(c['tip_pts'], c['tip_closed'], knife, corner_angle)
+            elif knife_mode == 'offset':
                 d = knife if c['depth'] == 0 else -knife
                 pts = offset_polygon(c['tip_pts'], d, 10.0)
+            else:
+                pts = list(c['tip_pts'])
             c['pts'] = pts
             c['closed'] = True
             xs = [p[0] for p in pts]

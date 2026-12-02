@@ -86,7 +86,7 @@ first if you want new ones.
   "host": "192.168.0.233",
   "port": 8080,
   "knife": 0.30,
-  "corner_only": true,
+  "knife_mode": "pivot",
   "corner_angle": 30,
   "overcut": 1.00,
   "compensation": "miter",
@@ -101,10 +101,11 @@ first if you want new ones.
 }
 ```
 
-`knife` is the corner-ear size in mm. With `corner_only: true` the contour
-stays nominal and only sharp corners get a small outside ear, so holes and
-tabs do not change size. `corner_angle` is the minimum turn in degrees.
-Set `corner_only: false` for the old full contour offset.
+`knife` is the real blade offset in mm: the distance from the blade tip to
+the pivot axis. `knife_mode: "pivot"` keeps the contour nominal and turns the
+axis on an arc of that radius around each corner. Other modes:
+`"offset"` (old full contour offset), `"ear"` (heuristic), `"none"`.
+`corner_angle` is the minimum turn in degrees.
 
 `use_machine_fs: true` sends no `FS`/`VS`; the cutter uses its own force and
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the

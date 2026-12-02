@@ -13,7 +13,7 @@ Begin VB.Form frmCameraCut
       Width           =   1200
    End
    Begin VB.Label lblKnife
-      Caption         =   "Corner comp (mm)"
+      Caption         =   "Blade offset (mm)"
       Height          =   255
       Left            =   240
       TabIndex        =   0
