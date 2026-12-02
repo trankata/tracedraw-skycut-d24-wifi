@@ -798,7 +798,7 @@ def convert(svg_path, out_path, cfg):
         crease_speed=int(cfg.get('crease_speed', 7)),
         cut_force=int(cfg.get('cut_force', 55)),
         cut_speed=int(cfg.get('cut_speed', 7)),
-        use_machine_fs=False,
+        use_machine_fs=bool(cfg.get('use_machine_fs', False)),
     )
     text = build_hpgl(crease, cuts, page_w, page_h, opts, mark_box)
     Path(out_path).write_text(text, encoding='ascii')

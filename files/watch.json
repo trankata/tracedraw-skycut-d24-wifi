@@ -8,5 +8,6 @@
   "crease_speed": 7,
   "cut_force": 55,
   "cut_speed": 7,
-  "settle": 1.0
+  "settle": 1.0,
+  "use_machine_fs": true
 }

@@ -94,9 +94,14 @@ first if you want new ones.
   "cut_speed": 7,
   "settle": 1.0,
   "retries": 3,
-  "retry_delay": 2.0
+  "retry_delay": 2.0,
+  "use_machine_fs": true
 }
 ```
+
+`use_machine_fs: true` sends no `FS`/`VS`; the cutter uses its own force and
+speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
+speeds from this file.
 
 `~/.config/cameracut/form.json` — overrides written by the VBA form
 (`host`, `port`, `knife`, `overcut`). The watcher merges both files, so
