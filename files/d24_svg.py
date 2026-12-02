@@ -254,6 +254,48 @@ def offset_polygon(pts, d, miter_limit=10.0):
     return out
 
 
+def add_corner_ears(points, closed, r, min_turn_deg=30.0):
+    """Keep the nominal contour; add a small outside ear at sharp corners."""
+    if r <= 0 or len(points) < 3:
+        return list(points)
+    pts = list(points)
+    if closed and len(pts) > 1 and _dist(pts[0], pts[-1]) < 1e-9:
+        pts = pts[:-1]
+    n = len(pts)
+    if n < 3:
+        return list(points)
+    out = []
+    for i in range(n):
+        v = pts[i]
+        out.append(v)
+        if not closed and (i == 0 or i == n - 1):
+            continue
+        a = pts[i - 1]
+        c = pts[(i + 1) % n]
+        t1 = (v[0] - a[0], v[1] - a[1])
+        t2 = (c[0] - v[0], c[1] - v[1])
+        l1 = math.hypot(*t1)
+        l2 = math.hypot(*t2)
+        if l1 < 1e-12 or l2 < 1e-12:
+            continue
+        t1 = (t1[0] / l1, t1[1] / l1)
+        t2 = (t2[0] / l2, t2[1] / l2)
+        cross = t1[0] * t2[1] - t1[1] * t2[0]
+        dot = t1[0] * t2[0] + t1[1] * t2[1]
+        turn = math.degrees(math.atan2(abs(cross), dot))
+        if turn < min_turn_deg:
+            continue
+        bx, by = t1[0] - t2[0], t1[1] - t2[1]
+        bl = math.hypot(bx, by)
+        if bl < 1e-9:
+            continue
+        e = (v[0] + r * bx / bl, v[1] + r * by / bl)
+        out.extend([e, v])
+    if closed and len(out) > 1 and _dist(out[0], out[-1]) > 1e-9:
+        out.append(out[0])
+    return out
+
+
 def pivot_path(points, closed, b, min_sweep_deg=20.0):
     """Drag-knife center path: lead the tip by b along each tangent,
     and swing on a radius-b arc around every corner (the ear)."""
@@ -763,6 +805,8 @@ def convert(svg_path, out_path, cfg):
 
     knife = float(cfg.get('knife', 0.30))
     overcut = float(cfg.get('overcut', 1.0))
+    corner_only = bool(cfg.get('corner_only', True))
+    corner_angle = float(cfg.get('corner_angle', 30.0))
     for c in cuts:
         c['orig_pts'] = list(c['pts'])
         c['tip_pts'] = list(c['pts'])
@@ -772,8 +816,11 @@ def convert(svg_path, out_path, cfg):
         for c in cuts:
             if not c['tip_closed']:
                 continue
-            d = knife if c['depth'] == 0 else -knife
-            pts = offset_polygon(c['tip_pts'], d, 10.0)
+            if corner_only:
+                pts = add_corner_ears(c['tip_pts'], True, knife, corner_angle)
+            else:
+                d = knife if c['depth'] == 0 else -knife
+                pts = offset_polygon(c['tip_pts'], d, 10.0)
             c['pts'] = pts
             c['closed'] = True
             xs = [p[0] for p in pts]

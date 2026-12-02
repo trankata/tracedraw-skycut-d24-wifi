@@ -85,7 +85,9 @@ first if you want new ones.
 {
   "host": "192.168.0.233",
   "port": 8080,
-  "knife": 0.0,
+  "knife": 0.30,
+  "corner_only": true,
+  "corner_angle": 30,
   "overcut": 1.00,
   "compensation": "miter",
   "crease_force": 40,
@@ -99,8 +101,10 @@ first if you want new ones.
 }
 ```
 
-`knife: 0.0` disables the contour offset, so holes and tabs keep their
-nominal size. Set it to 0.30 to compensate the blade.
+`knife` is the corner-ear size in mm. With `corner_only: true` the contour
+stays nominal and only sharp corners get a small outside ear, so holes and
+tabs do not change size. `corner_angle` is the minimum turn in degrees.
+Set `corner_only: false` for the old full contour offset.
 
 `use_machine_fs: true` sends no `FS`/`VS`; the cutter uses its own force and
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the

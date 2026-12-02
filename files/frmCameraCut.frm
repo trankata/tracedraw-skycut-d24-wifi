@@ -13,7 +13,7 @@ Begin VB.Form frmCameraCut
       Width           =   1200
    End
    Begin VB.Label lblKnife
-      Caption         =   "Knife offset (mm)"
+      Caption         =   "Corner comp (mm)"
       Height          =   255
       Left            =   240
       TabIndex        =   0
@@ -172,7 +172,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub UserForm_Initialize()
-    txtKnife.Text = "0.00"
+    txtKnife.Text = "0.30"
     txtOvercut.Text = "1.00"
     txtDist.Text = "1"
     txtArm.Text = "10"
