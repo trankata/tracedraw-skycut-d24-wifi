@@ -704,18 +704,31 @@ def convert(svg_path, out_path, cfg):
     crease, cuts = [], []
     mark = None
 
-    for el in svg.elements():
-        if isinstance(el, se.Group):
-            continue
-        label = _label(el).lower()
+    # Walk the tree so a shape inherits its layer from its group. A CDR
+    # box often names every path ("path15") inside a group named "Cut".
+    shapes = []
+
+    def collect(node, layer=''):
+        if isinstance(node, (se.SVG, se.Group)):
+            g = _label(node).lower()
+            nxt = g if (g in ('cut', 'mark', 'print') or not layer) else layer
+            for child in node:
+                collect(child, nxt)
+        else:
+            shapes.append((node, layer))
+
+    collect(svg)
+
+    for el, layer in shapes:
+        own = _label(el).lower()
         is_mark = (
-            label == 'mark'
-            or label.startswith('lmark')
-            or label.startswith('tmark')
-            or label.startswith('arrowmark')
+            layer == 'mark'
+            or own.startswith('lmark')
+            or own.startswith('tmark')
+            or own.startswith('arrowmark')
         )
         if is_mark:
-            nm = str(getattr(el, 'id', '') or '') + ' ' + label
+            nm = str(getattr(el, 'id', '') or '') + ' ' + own
             if 'tmark' in nm or 'arrowmark' in nm:
                 continue
             try:
@@ -727,7 +740,7 @@ def convert(svg_path, out_path, cfg):
                 mark = (x0, y0, x1, y1) if mark is None else (
                     min(mark[0], x0), min(mark[1], y0), max(mark[2], x1), max(mark[3], y1))
             continue
-        if label != 'cut':
+        if layer != 'cut' and own != 'cut':
             continue
         col = _color(el)
         if col is None:
