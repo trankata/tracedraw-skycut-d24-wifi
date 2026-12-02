@@ -172,7 +172,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub UserForm_Initialize()
-    txtKnife.Text = "0.30"
+    txtKnife.Text = "0.00"
     txtOvercut.Text = "1.00"
     txtDist.Text = "1"
     txtArm.Text = "10"

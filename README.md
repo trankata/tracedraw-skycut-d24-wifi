@@ -85,7 +85,7 @@ first if you want new ones.
 {
   "host": "192.168.0.233",
   "port": 8080,
-  "knife": 0.30,
+  "knife": 0.0,
   "overcut": 1.00,
   "compensation": "miter",
   "crease_force": 40,
@@ -98,6 +98,9 @@ first if you want new ones.
   "use_machine_fs": true
 }
 ```
+
+`knife: 0.0` disables the contour offset, so holes and tabs keep their
+nominal size. Set it to 0.30 to compensate the blade.
 
 `use_machine_fs: true` sends no `FS`/`VS`; the cutter uses its own force and
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the

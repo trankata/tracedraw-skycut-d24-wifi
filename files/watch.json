@@ -1,7 +1,7 @@
 {
   "host": "192.168.0.233",
   "port": 8080,
-  "knife": 0.3,
+  "knife": 0.0,
   "overcut": 1.0,
   "compensation": "miter",
   "crease_force": 40,

@@ -146,7 +146,7 @@ Watcher-ът се стартира веднага. При следващ login �
 {
   "host": "192.168.0.233",
   "port": 8080,
-  "knife": 0.30,
+  "knife": 0.0,
   "overcut": 1.00,
   "compensation": "miter",
   "crease_force": 40,
