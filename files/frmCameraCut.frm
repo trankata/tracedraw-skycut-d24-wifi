@@ -172,49 +172,30 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub UserForm_Initialize()
-    txtKnife.Text = "0.30"
-    txtOvercut.Text = "1.00"
-    txtDist.Text = "1"
-    txtArm.Text = "10"
-    txtThick.Text = "1"
-    txtTri.Text = "3"
-    txtHost.Text = "192.168.0.233"
-    txtPort.Text = "8080"
+txtKnife.Text=GetSetting("C","D","k","0.30")
+txtOvercut.Text=GetSetting("C","D","o","1.00"):txtDist.Text="1":txtArm.Text="10":txtThick.Text="1":txtTri.Text="3":txtHost.Text="192.168.0.233":txtPort.Text="8080"
 End Sub
-
 Private Sub cmdApply_Click()
-    Dim fso As Object, f As Object
-    Dim home As String
-    home = Environ("HOME")
-    Set fso = CreateObject("Scripting.FileSystemObject")
-    Set f = fso.CreateTextFile(home & "/.config/cameracut/form.json", True)
-    f.Write "{""host"":""" & txtHost.Text & """,""port"":" & txtPort.Text & ",""knife"":" & txtKnife.Text & ",""overcut"":" & txtOvercut.Text & "}"
-    f.Close
+Dim fso,f,home$:home=Environ("HOME")
+Set fso=CreateObject("Scripting.FileSystemObject"):Set f=fso.CreateTextFile(home & "/.config/cameracut/form.json",True)
+f.Write "{""host"":"""&txtHost.Text&""",""port"":"&txtPort.Text&",""knife"":"&txtKnife.Text&",""overcut"":"&txtOvercut.Text&"}"
+f.Close:SaveSetting "C","D","k",txtKnife.Text:SaveSetting "C","D","o",txtOvercut.Text
 End Sub
-
 Private Sub cmdSend_Click()
-    Dim name As String, tmp As String
-    Dim home As String
-    Dim l As Object, cut As Object
-    home = Environ("HOME")
-    For Each l In ActivePage.Layers
-        If l.Name = "Cut" Then Set cut = l: cut.Printable = True
-    Next l
-    name = home & "/.cut-out/queue/job-" & Format(Now, "yyyymmdd-hhnnss") & ".svg"
-    tmp = name & ".tmp.svg"
-    ActiveDocument.Export tmp, "SVG"
-    CreateObject("Scripting.FileSystemObject").MoveFile tmp, name
-    cut.Printable = False
+Dim name$,tmp$,home$:home=Environ("HOME")
+Dim cut:Set cut=ActivePage.Layers.Item("Cut"):cut.Printable=True
+name=home & "/.cut-out/queue/job-" & Format(Now,"yyyymmdd-hhnnss") & ".svg"
+tmp=name & ".tmp.svg":ActiveDocument.Export tmp,"SVG"
+CreateObject("Scripting.FileSystemObject").MoveFile tmp,name
+cut.Printable=False
 End Sub
 
 Private Sub cmdMarks_Click()
-    AddCameraCutMarks CDbl(txtDist.Text), CDbl(txtArm.Text), CDbl(txtThick.Text), CDbl(txtTri.Text)
+AddCameraCutMarks CDbl(txtDist.Text), CDbl(txtArm.Text), CDbl(txtThick.Text), CDbl(txtTri.Text)
 End Sub
-
 Private Sub cmdRemove_Click()
-    RemoveCameraCutMarks
+RemoveCameraCutMarks
 End Sub
-
 Private Sub cmdClose_Click()
-    Unload Me
+Unload Me
 End Sub
