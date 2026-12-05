@@ -104,7 +104,7 @@ Watcher-ът се стартира веднага. При следващ login �
 ### Send D24
 
 1. Настрой стойностите.
-2. **Save settings** — записва host/port/knife/overcut в `~/.config/cameracut/form.json` (override).
+2. **Save settings** — записва всички настройки в `~/.config/cameracut/form.ini`.
 3. **Add marks**, ако ти трябват маркери.
 4. **Send D24** — временно прави `Cut` printable, експортва SVG в
    `~/.cut-out/queue` и после връща `Cut` non-printable.
@@ -170,9 +170,10 @@ Watcher-ът се стартира веднага. При следващ login �
 
 Може да се редактира ръчно.
 
-VBA формата пише само `~/.config/cameracut/form.json` с host/port/knife/overcut.
-Watcher-ът и конверторът merge-ват `watch.json` + `form.json`, така че
-`queue`, `compensation` и силите **не се губят**.
+VBA формата пише всичките си настройки в `~/.config/cameracut/form.ini`.
+Watcher-ът чете `watch.json`, после стария `form.json` (ако го има), после
+`form.ini`; така `queue`, `compensation` и силите **не се губят**, а стойностите
+от формата имат приоритет.
 
 ## Големи job-ове
 

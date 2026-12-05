@@ -172,22 +172,32 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub UserForm_Initialize()
-txtKnife.Text=GetSetting("C","D","k","0.30")
-txtOvercut.Text=GetSetting("C","D","o","1.00"):txtDist.Text="1":txtArm.Text="10":txtThick.Text="1":txtTri.Text="3":txtHost.Text="192.168.0.233":txtPort.Text="8080"
+Dim p$,h$,pt$,k$,o$,d$,ar$,th$,tr$
+p=Environ("HOME") & "/.config/cameracut/"
+txtHost.Text="192.168.0.233":txtPort.Text="8080":txtKnife.Text="0.30":txtOvercut.Text="1.00":txtDist.Text="1":txtArm.Text="10":txtThick.Text="1":txtTri.Text="3"
+If Dir(p & "form.ini") <> "" Then
+Open p & "form.ini" For Input As #1
+Input #1,h,pt,k,o,d,ar,th,tr
+Close #1
+txtHost.Text=h:txtPort.Text=pt:txtKnife.Text=k:txtOvercut.Text=o:txtDist.Text=d:txtArm.Text=ar:txtThick.Text=th:txtTri.Text=tr
+End If
 End Sub
+
 Private Sub cmdApply_Click()
-Dim fso,f,home$:home=Environ("HOME")
-Set fso=CreateObject("Scripting.FileSystemObject"):Set f=fso.CreateTextFile(home & "/.config/cameracut/form.json",True)
-f.Write "{""host"":"""&txtHost.Text&""",""port"":"&txtPort.Text&",""knife"":"&txtKnife.Text&",""overcut"":"&txtOvercut.Text&"}"
-f.Close:SaveSetting "C","D","k",txtKnife.Text:SaveSetting "C","D","o",txtOvercut.Text
+Dim p$:p=Environ("HOME") & "/.config/cameracut/"
+Open p & "form.ini" For Output As #1
+Write #1,txtHost.Text,txtPort.Text,txtKnife.Text,txtOvercut.Text,txtDist.Text,txtArm.Text,txtThick.Text,txtTri.Text
+Close #1
 End Sub
+
 Private Sub cmdSend_Click()
 Dim name$,tmp$,home$:home=Environ("HOME")
-Dim cut:Set cut=ActivePage.Layers.Item("Cut"):cut.Printable=True
+With ActivePage.Layers.Item("Cut")
+.Printable=True
 name=home & "/.cut-out/queue/job-" & Format(Now,"yyyymmdd-hhnnss") & ".svg"
-tmp=name & ".tmp.svg":ActiveDocument.Export tmp,"SVG"
-CreateObject("Scripting.FileSystemObject").MoveFile tmp,name
-cut.Printable=False
+tmp=name & ".tmp.svg":ActiveDocument.Export tmp,"SVG":Name tmp As name
+.Printable=False
+End With
 End Sub
 
 Private Sub cmdMarks_Click()

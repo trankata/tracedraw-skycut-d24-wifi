@@ -5,8 +5,9 @@ A .d24 file is sent as is. A .svg file is converted first with the
 standalone d24_svg.py (no Inkscape), then sent.
 
 Settings: ~/.config/cameracut/watch.json (full)
-          ~/.config/cameracut/form.json  (VBA overrides: host/port/knife/overcut)
+          ~/.config/cameracut/form.ini   (all VBA form settings)
 """
+import csv
 import fcntl
 import json
 import os
@@ -18,6 +19,7 @@ from pathlib import Path
 
 CONFIG = Path.home() / ".config/cameracut/watch.json"
 FORM = Path.home() / ".config/cameracut/form.json"
+FORM_INI = Path.home() / ".config/cameracut/form.ini"
 STATUS = Path.home() / ".cut-out/status.json"
 CONVERTER = Path(__file__).resolve().parent / "d24_svg.py"
 DEFAULTS = {
@@ -64,6 +66,17 @@ def load():
                 cfg.update(data)
         except (OSError, ValueError):
             pass
+    # The VBA form writes all its settings here. It wins over form.json.
+    try:
+        with open(FORM_INI, newline="") as f:
+            row = next(csv.reader(f), None)
+        if row and len(row) >= 4:
+            cfg["host"] = row[0].strip()
+            cfg["port"] = int(float(row[1]))
+            cfg["knife"] = float(row[2])
+            cfg["overcut"] = float(row[3])
+    except (OSError, ValueError, IndexError):
+        pass
     return cfg
 
 

@@ -61,7 +61,7 @@ If the macro is not listed, load `frmCameraCut.gms` manually from
 1. Put cut paths on a layer named **`Cut`**.
 2. Put print-only artwork on **`Print`**.
 3. Use **Add marks** to create the `Mark` layer.
-4. **Save settings** (writes `~/.config/cameracut/form.json`).
+4. **Save settings** (writes all form settings to `~/.config/cameracut/form.ini`).
 5. **Send D24**.
 
 The watcher converts the SVG and sends it to the D24.
@@ -118,7 +118,8 @@ nominal: a 20 mm slit stays 20 mm.
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
 
-`~/.config/cameracut/form.json` — overrides written by the VBA form
+`~/.config/cameracut/form.ini` — all settings written by the VBA form.
+The old `form.json` is still read if present, but `form.ini` wins.
 (`host`, `port`, `knife`, `overcut`). The watcher merges both files, so
 the rest of the settings are kept.
 
