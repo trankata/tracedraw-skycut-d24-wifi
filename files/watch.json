@@ -11,5 +11,8 @@
   "settle": 1.0,
   "use_machine_fs": true,
   "corner_angle": 30,
-  "knife_mode": "pivot"
+  "knife_mode": "pivot",
+  "chunk_size": 64,
+  "chunk_delay": 0.003,
+  "send_timeout": 60
 }

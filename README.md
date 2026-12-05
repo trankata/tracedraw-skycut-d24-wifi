@@ -97,7 +97,10 @@ first if you want new ones.
   "settle": 1.0,
   "retries": 3,
   "retry_delay": 2.0,
-  "use_machine_fs": true
+  "use_machine_fs": true,
+  "chunk_size": 64,
+  "chunk_delay": 0.003,
+  "send_timeout": 60
 }
 ```
 
@@ -118,6 +121,12 @@ speeds from this file.
 `~/.config/cameracut/form.json` — overrides written by the VBA form
 (`host`, `port`, `knife`, `overcut`). The watcher merges both files, so
 the rest of the settings are kept.
+
+## Large jobs
+
+Large files are sent in 64-byte chunks with a small pause
+(`chunk_size`, `chunk_delay`) so the D24 receive buffer does not overflow.
+If it still stops, lower `chunk_size` or raise `chunk_delay`.
 
 ## Watcher
 

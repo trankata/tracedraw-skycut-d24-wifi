@@ -37,6 +37,9 @@ DEFAULTS = {
     "retries": 3,
     "retry_delay": 2.0,
     "post_send_delay": 2.0,
+    "chunk_size": 64,
+    "chunk_delay": 0.003,
+    "send_timeout": 60,
     "notify": True,
 }
 
@@ -121,7 +124,15 @@ def send(path, cfg):
                 continue
             raise RuntimeError(f"connect failed after {attempts} attempts: {e}")
         try:
-            s.sendall(data)
+            # The D24 has a small receive buffer: send it in 64-byte
+            # chunks (like the original CutToolPro) and let it drain.
+            chunk = max(1, int(cfg.get("chunk_size", 64)))
+            pause = max(0.0, float(cfg.get("chunk_delay", 0.003)))
+            s.settimeout(max(1.0, float(cfg.get("send_timeout", 60))))
+            for off in range(0, len(data), chunk):
+                s.sendall(data[off:off + chunk])
+                if pause and off + chunk < len(data):
+                    time.sleep(pause)
             try:
                 s.shutdown(socket.SHUT_WR)
             except OSError:

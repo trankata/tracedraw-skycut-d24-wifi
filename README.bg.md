@@ -174,6 +174,12 @@ VBA формата пише само `~/.config/cameracut/form.json` с host/por
 Watcher-ът и конверторът merge-ват `watch.json` + `form.json`, така че
 `queue`, `compensation` и силите **не се губят**.
 
+## Големи job-ове
+
+Големите файлове се пращат на 64-байтови парчета с малка пауза
+(`chunk_size`, `chunk_delay`), за да не препълнят буфера на D24.
+Ако машината пак спира, намали `chunk_size` или увеличи `chunk_delay`.
+
 ## Проблеми
 
 **Нищо не тръгва след Send D24**
