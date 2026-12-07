@@ -61,7 +61,7 @@ If the macro is not listed, load `frmCameraCut.gms` manually from
 1. Put cut paths on a layer named **`Cut`**.
 2. Put print-only artwork on **`Print`**.
 3. Use **Add marks** to create the `Mark` layer.
-4. **Save settings** (writes all form settings to `~/.config/cameracut/form.ini`).
+4. **Save settings** (writes all form settings to `~/.config/cameracut/form.ini`). The form title shows `P0 black P1 other red last`.
 5. **Send D24**.
 
 The watcher converts the SVG and sends it to the D24.

@@ -40,6 +40,7 @@ cp "$FILES/d24_watch.py" "$CFG/d24_watch.py"
 cp "$FILES/d24_watch_loop.sh" "$CFG/d24_watch_loop.sh"
 chmod +x "$CFG/d24_watch_loop.sh"
 [ -f "$CFG/watch.json" ] || cp "$FILES/watch.json" "$CFG/watch.json"
+[ -f "$CFG/form.ini" ] || cp "$FILES/form.ini" "$CFG/form.ini"
 
 # Standalone SVG -> D24 converter (no Inkscape needed).
 cp "$FILES/d24_svg.py" "$CFG/d24_svg.py"

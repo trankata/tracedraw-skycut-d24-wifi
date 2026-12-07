@@ -105,7 +105,7 @@ Watcher-ът се стартира веднага. При следващ login �
 ### Send D24
 
 1. Настрой стойностите.
-2. **Save settings** — записва всички настройки в `~/.config/cameracut/form.ini`.
+2. **Save settings** — записва всички настройки в `~/.config/cameracut/form.ini`. В заглавието на формата пише `P0 black P1 other red last`.
 3. **Add marks**, ако ти трябват маркери.
 4. **Send D24** — временно прави `Cut` printable, експортва SVG в
    `~/.cut-out/queue` и после връща `Cut` non-printable.
