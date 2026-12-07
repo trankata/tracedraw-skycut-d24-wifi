@@ -175,12 +175,11 @@ Private Sub UserForm_Initialize()
 Dim p$,h$,pt$,k$,o$,d$,ar$,th$,tr$
 p=Environ("HOME") & "/.config/cameracut/"
 txtHost.Text="192.168.0.233":txtPort.Text="8080":txtKnife.Text="0.30":txtOvercut.Text="1.00":txtDist.Text="1":txtArm.Text="10":txtThick.Text="1":txtTri.Text="3"
-If Dir(p & "form.ini") <> "" Then
+Me.Caption="P0 black P1 other red last"
 Open p & "form.ini" For Input As #1
 Input #1,h,pt,k,o,d,ar,th,tr
 Close #1
 txtHost.Text=h:txtPort.Text=pt:txtKnife.Text=k:txtOvercut.Text=o:txtDist.Text=d:txtArm.Text=ar:txtThick.Text=th:txtTri.Text=tr
-End If
 End Sub
 
 Private Sub cmdApply_Click()
