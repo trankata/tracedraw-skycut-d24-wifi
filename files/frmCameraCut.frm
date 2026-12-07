@@ -175,7 +175,7 @@ Private Sub UserForm_Initialize()
 Dim p$,h$,pt$,k$,o$,d$,ar$,th$,tr$
 p=Environ("HOME") & "/.config/cameracut/"
 txtHost.Text="192.168.0.233":txtPort.Text="8080":txtKnife.Text="0.30":txtOvercut.Text="1.00"
-Caption="P0 black (crease), P1 other, red last(cut)"
+Me.Caption="P0 black(crease),P1 other,red last(cut)"
 Open p & "form.ini" For Input As #1
 Input #1,h,pt,k,o,d,ar,th,tr
 Close #1
