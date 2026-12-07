@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Standalone SVG -> SkyCut D24 HPGL. No Inkscape/inkex needed."""
 import argparse
+import colorsys
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -672,14 +674,76 @@ def _color(el):
     return None
 
 
-def _is_black(c):
+def _parse_color(c):
+    """Return ('rgb', r, g, b) or ('cmyk', c, m, y, k), or None."""
     s = str(c).strip().lower()
-    return s in ("#000", "#000000", "black", "rgb(0,0,0)", "rgba(0,0,0,1)")
+    if s in ("black", "red"):
+        return ("rgb", 0, 0, 0) if s == "black" else ("rgb", 255, 0, 0)
+    if s.startswith("#"):
+        h = s[1:]
+        if len(h) in (3, 4):
+            h = "".join(ch * 2 for ch in h[:3])
+        if len(h) in (6, 8):
+            try:
+                return ("rgb", int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+            except ValueError:
+                return None
+        return None
+    m = re.match(r"(?:rgb|rgba)\(([^)]*)\)", s)
+    if m:
+        parts = [x.strip() for x in m.group(1).split(",")[:3]]
+        try:
+            vals = []
+            for x in parts:
+                if x.endswith("%"):
+                    vals.append(round(float(x[:-1]) * 2.55))
+                else:
+                    vals.append(round(float(x)))
+            if len(vals) == 3:
+                return ("rgb", *[max(0, min(255, v)) for v in vals])
+        except ValueError:
+            return None
+        return None
+    m = re.match(r"(?:device-)?cmyk\(([^)]*)\)", s)
+    if m:
+        parts = [x.strip() for x in m.group(1).split(",")[:4]]
+        try:
+            vals = []
+            for x in parts:
+                if x.endswith("%"):
+                    vals.append(float(x[:-1]) / 100.0)
+                else:
+                    v = float(x)
+                    vals.append(v / 100.0 if v > 1 else v)
+            if len(vals) == 4:
+                return ("cmyk", *vals)
+        except ValueError:
+            return None
+    return None
+
+
+def _is_black(c):
+    v = _parse_color(c)
+    if v is None:
+        return False
+    if v[0] == "cmyk":
+        _, cy, mg, ye, k = v
+        return cy <= 0.15 and mg <= 0.15 and ye <= 0.15 and k >= 0.65
+    _, r, g, b = v
+    return max(r, g, b) <= 45 and max(r, g, b) - min(r, g, b) <= 15
 
 
 def _is_red(c):
-    s = str(c).strip().lower()
-    return s in ("#f00", "#ff0000", "red", "rgb(255,0,0)", "rgba(255,0,0,1)")
+    v = _parse_color(c)
+    if v is None:
+        return False
+    if v[0] == "cmyk":
+        _, cy, mg, ye, k = v
+        return cy <= 0.25 and mg >= 0.65 and ye >= 0.55 and k <= 0.35
+    _, r, g, b = v
+    h, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    h *= 360.0
+    return (h <= 20 or h >= 340) and sat >= 0.5 and val >= 0.25
 
 
 def shape_contours(el, mm_per_px):

@@ -72,10 +72,11 @@ can scan the marks but cut at the wrong place.
 ## Layer and colour rules in this project
 
 - `Cut` layer only; `Print` is ignored for cutting.
-- Black (`#000000`, `black`, `rgb(0,0,0)`) -> P0, emitted first.
+- Black (`#000000`, `black`, `rgb(0,0,0)`, near-black, `cmyk(...,K)`) -> P0, emitted first.
 - Any other stroke/fill colour -> P1.
 - **All colours except black are P1**.
-- **Red** (`#ff0000`, `red`, `rgb(255,0,0)`) -> P1, emitted **last**.
+- **Red** (`#ff0000`, `red`, `rgb(255,0,0)`, near-red such as `#ed1b24`,
+  `cmyk(0,M,Y,0)`) -> P1, emitted **last**.
 - Green, blue and every other P1 colour are ordinary: inner-first, before red.
 - `Mark` layer supplies the `TB25` box; the direction triangle (`TMark`)
   is excluded from the box.

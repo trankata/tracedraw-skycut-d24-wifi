@@ -71,7 +71,7 @@ The watcher converts the SVG and sends it to the D24.
 | Layer | Behaviour |
 |---|---|
 | `Mark` | printed, not cut; gives `TB25` |
-| `Cut` | cut; black = P0, other colours = P1; red last |
+| `Cut` | cut; black = P0, other colours = P1; red last; CMYK and near-black/near-red accepted |
 | `Print` | printed, not cut |
 
 `Add marks` refuses to overwrite existing marks. Use **Remove marks**
