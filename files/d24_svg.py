@@ -6,6 +6,7 @@ import json
 import math
 import re
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "vendor"))
 import svgelements as se
 
 SCALE = 40.0  # D24 units per mm (0.025 mm/unit)
-LOG_PATH = "/tmp/cameracut_d24.log"
+LOG_PATH = str(Path(tempfile.gettempdir()) / "cameracut_d24.log")
 
 def _log(msg):
     try:

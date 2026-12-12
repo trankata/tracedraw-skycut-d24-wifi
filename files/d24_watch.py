@@ -8,14 +8,23 @@ Settings: ~/.config/cameracut/watch.json (full)
           ~/.config/cameracut/form.ini   (all VBA form settings)
 """
 import csv
-import fcntl
 import json
 import os
 import shutil
 import socket
 import subprocess
+import sys
 import time
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:          # Windows
+    fcntl = None
+try:
+    import msvcrt
+except ImportError:          # Linux/macOS
+    msvcrt = None
 
 CONFIG = Path.home() / ".config/cameracut/watch.json"
 FORM = Path.home() / ".config/cameracut/form.json"
@@ -165,7 +174,7 @@ def send(path, cfg):
 
 def convert_svg(svg, out_plt, cfg):
     r = subprocess.run(
-        ["python3", str(CONVERTER), "--svg", str(svg), "--out", str(out_plt),
+        [sys.executable, str(CONVERTER), "--svg", str(svg), "--out", str(out_plt),
          "--config", str(CONFIG)],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
@@ -179,9 +188,17 @@ def main():
     lock_path = Path.home() / ".cut-out" / "watcher.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     lock = open(lock_path, "w")
+    if msvcrt is not None:
+        lock.write("x")
+        lock.flush()
+        lock.seek(0)
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        elif msvcrt is not None:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+    except (BlockingIOError, OSError):
         log("another watcher is already running")
         return
     cfg = load()

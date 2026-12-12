@@ -33,6 +33,17 @@ the job over WiFi.
 
 Inkscape is **not** required.
 
+## Windows
+
+A Windows sender and installer are in [`windows/`](windows/README-WINDOWS.md).
+It uses the same VBA macro and sends through the same D24 TCP port.
+
+```bat
+windows\install.bat
+```
+
+Requirements: Windows 10/11, TraceDraw, Python 3.8+.
+
 ## Install
 
 ```bash
