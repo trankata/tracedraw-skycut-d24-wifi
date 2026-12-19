@@ -80,11 +80,9 @@ Private Sub AL(layer As Object, x As Double, y As Double, sx As Integer, sy As I
 End Sub
 
 Sub OL(m, c, p)
-    Dim t
-    Set t = ActivePage.AllLayers.Top
-    If Not (m Is t) Then m.MoveAbove t
-    c.MoveBelow m
-    p.MoveBelow c
+    m.MoveAbove c
+    m.MoveAbove p
+    c.MoveAbove p
 End Sub
 
 Private Function FL(nm As String) As Object
