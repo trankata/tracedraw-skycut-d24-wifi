@@ -13,11 +13,12 @@ Public Sub AddCameraCutMarks(dist As Double, arm As Double, thick As Double, tri
     Dim x0 As Double, y0 As Double, x1 As Double, y1 As Double
     Dim has As Boolean
 
-    Set markLayer = EnsureLayer("Mark")
+    Set markLayer = EL("Mark")
+    Set cutLayer = EL("Cut")
+    Set printLayer = EL("Print")
+    OL markLayer, cutLayer, printLayer
     If markLayer.Shapes.Count > 0 Then MsgBox "Remove marks first.": Exit Sub
-    ClearLayer markLayer
-    Set cutLayer = EnsureLayer("Cut")
-    Set printLayer = EnsureLayer("Print")
+    CL markLayer
 
     has = False
     For Each sh In cutLayer.Shapes
@@ -36,10 +37,10 @@ Public Sub AddCameraCutMarks(dist As Double, arm As Double, thick As Double, tri
     left = x0 - dist: right = x1 + dist
     bottom = y0 - dist: top = y1 + dist
 
-    AddL markLayer, left, top, 1, -1, arm, thick, "LMark TL"
-    AddL markLayer, right, top, -1, -1, arm, thick, "LMark TR"
-    AddL markLayer, left, bottom, 1, 1, arm, thick, "LMark BL"
-    AddL markLayer, right, bottom, -1, 1, arm, thick, "LMark BR"
+    AL markLayer, left, top, 1, -1, arm, thick, "LMark TL"
+    AL markLayer, right, top, -1, -1, arm, thick, "LMark TR"
+    AL markLayer, left, bottom, 1, 1, arm, thick, "LMark BL"
+    AL markLayer, right, bottom, -1, 1, arm, thick, "LMark BR"
 
     Set cv = Application.CreateCurve
     Set sp = cv.CreateSubPath((left + right) / 2 - tri / 2, bottom - tri)
@@ -59,13 +60,13 @@ End Sub
 
 Public Sub RemoveCameraCutMarks()
     Dim markLayer As Object, cutLayer As Object
-    Set markLayer = FindLayer("Mark")
-    If Not markLayer Is Nothing Then ClearLayer markLayer
-    Set cutLayer = FindLayer("Cut")
+    Set markLayer = FL("Mark")
+    If Not markLayer Is Nothing Then CL markLayer
+    Set cutLayer = FL("Cut")
     If Not cutLayer Is Nothing Then cutLayer.Printable = True
 End Sub
 
-Private Sub AddL(layer As Object, x As Double, y As Double, sx As Integer, sy As Integer, arm As Double, thick As Double, nm As String)
+Private Sub AL(layer As Object, x As Double, y As Double, sx As Integer, sy As Integer, arm As Double, thick As Double, nm As String)
     Dim cv As Object, sp As Object, sh As Object
     Set cv = Application.CreateCurve
     Set sp = cv.CreateSubPath(x + sx * arm, y)
@@ -78,26 +79,34 @@ Private Sub AddL(layer As Object, x As Double, y As Double, sx As Integer, sy As
     sh.Outline.Color = Application.CreateRGBColor(0, 0, 0)
 End Sub
 
-Private Function FindLayer(nm As String) As Object
+Sub OL(m, c, p)
+    Dim t
+    Set t = ActivePage.AllLayers.Top
+    If Not (m Is t) Then m.MoveAbove t
+    c.MoveBelow m
+    p.MoveBelow c
+End Sub
+
+Private Function FL(nm As String) As Object
     Dim l As Object
     For Each l In ActivePage.Layers
         If l.Name = nm Then
-            Set FindLayer = l
+            Set FL = l
             Exit Function
         End If
     Next l
-    Set FindLayer = Nothing
+    Set FL = Nothing
 End Function
 
-Private Function EnsureLayer(nm As String) As Object
+Private Function EL(nm As String) As Object
     Dim l As Object
-    Set l = FindLayer(nm)
+    Set l = FL(nm)
     If l Is Nothing Then Set l = ActivePage.CreateLayer(nm)
     l.Visible = True
-    Set EnsureLayer = l
+    Set EL = l
 End Function
 
-Private Sub ClearLayer(layer As Object)
+Private Sub CL(layer As Object)
     Dim i As Long
     For i = layer.Shapes.Count To 1 Step -1
         layer.Shapes.Item(i).Delete
