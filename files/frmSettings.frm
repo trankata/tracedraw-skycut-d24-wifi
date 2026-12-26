@@ -281,11 +281,15 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+Private OldSeq(0 To 4) As String
+Private Loading As Boolean
+
 Private Function CfgFile() As String
     CfgFile = Environ("HOME") & "/.config/cameracut/color_rules.ini"
 End Function
 
 Private Sub UserForm_Initialize()
+    Loading = True
     InitCombos
     SetDefaults
     Dim f As Integer, line As String, pos As Integer
@@ -294,6 +298,8 @@ Private Sub UserForm_Initialize()
     Open CfgFile For Input As #1
     If Err.Number <> 0 Then
         On Error GoTo 0
+        SetOldSeq
+        Loading = False
         Exit Sub
     End If
     On Error GoTo 0
@@ -341,6 +347,33 @@ Private Sub InitCombo(nm As String, items As Variant)
     Next i
 End Sub
 
+Private Sub SetOldSeq()
+    OldSeq(0) = Trim(Me.Controls("txtBlackSeq").Text)
+    OldSeq(1) = Trim(Me.Controls("txtGreenSeq").Text)
+    OldSeq(2) = Trim(Me.Controls("txtYellowSeq").Text)
+    OldSeq(3) = Trim(Me.Controls("txtRedSeq").Text)
+    OldSeq(4) = Trim(Me.Controls("txtOtherSeq").Text)
+End Sub
+
+Private Sub SeqChanged(idx As Integer)
+    If Loading Then Exit Sub
+    Dim names As Variant, nm As String, otherNm As String
+    Dim newv As String, i As Integer
+    names = Array("black", "green", "yellow", "red", "other")
+    nm = UCase(Left(names(idx), 1)) & Mid(names(idx), 2)
+    newv = Trim(Me.Controls("txt" & nm & "Seq").Text)
+    If newv = "" Then Exit Sub
+    For i = 0 To UBound(names)
+        If i <> idx Then
+            otherNm = UCase(Left(names(i), 1)) & Mid(names(i), 2)
+            If Trim(Me.Controls("txt" & otherNm & "Seq").Text) = newv Then
+                Me.Controls("txt" & otherNm & "Seq").Text = OldSeq(idx)
+            End If
+        End If
+    Next i
+    OldSeq(idx) = newv
+End Sub
+
 Private Sub SetDefaults()
     chkUseColors.Value = False
     chkMachineFS.Value = True
@@ -363,6 +396,7 @@ End Sub
 Private Sub cmdSave_Click()
     Dim colors As Variant, i As Integer
     Dim c As String, nm As String, t As String, f As String, s As String, q As String
+    Dim seen As String
     colors = Array("black", "green", "yellow", "other", "red")
     For i = 0 To UBound(colors)
         c = colors(i)
@@ -380,6 +414,17 @@ Private Sub cmdSave_Click()
             Exit Sub
         End If
     Next i
+    seen = ""
+    For i = 0 To UBound(colors)
+        c = colors(i)
+        nm = UCase(Left(c, 1)) & Mid(c, 2)
+        q = Trim(Me.Controls("txt" & nm & "Seq").Text)
+        If InStr("," & seen & ",", "," & q & ",") > 0 Then
+            MsgBox "Order values must be unique."
+            Exit Sub
+        End If
+        If seen = "" Then seen = q Else seen = seen & "," & q
+    Next i
     Open CfgFile For Output As #1
     If chkUseColors.Value = True Then Print #1, "use_colors=1" Else Print #1, "use_colors=0"
     If chkMachineFS.Value = True Then Print #1, "use_machine_fs=1" Else Print #1, "use_machine_fs=0"
@@ -395,3 +440,24 @@ End Sub
 Private Sub cmdClose_Click()
     Unload Me
 End Sub
+
+Private Sub txtBlackSeq_Click()
+    SeqChanged 0
+End Sub
+
+Private Sub txtGreenSeq_Click()
+    SeqChanged 1
+End Sub
+
+Private Sub txtYellowSeq_Click()
+    SeqChanged 2
+End Sub
+
+Private Sub txtRedSeq_Click()
+    SeqChanged 3
+End Sub
+
+Private Sub txtOtherSeq_Click()
+    SeqChanged 4
+End Sub
+

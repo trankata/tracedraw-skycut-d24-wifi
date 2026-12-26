@@ -125,7 +125,8 @@ Watcher-ът се стартира веднага. При следващ login �
 - **Use machine force/speed**;
 - tool (`P0`/`P1`), force, speed и order за
   black/green/yellow/red/other; Tool и Order са dropdown-и (Order може и
-  да се въведе ръчно).
+  да се въведе ръчно). Order трябва да е уникален: при избор на заета
+  стойност двата цвята си разменят реда; Save отказва дубликати.
 
 **Save** записва `~/.config/cameracut/color_rules.ini`. Конверторът го чете
 и той има приоритет пред съответните полета в `watch.json`. Няма профили

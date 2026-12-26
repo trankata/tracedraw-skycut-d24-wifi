@@ -2,6 +2,9 @@
 
 ## 2026-12-26
 
+- Order in the VBA Settings form must be unique; choosing a used order
+  swaps it with the previous one and Save refuses duplicates.
+
 - Tool and Order in the VBA Settings form are dropdowns.
 
 - Enabling per-colour settings in the VBA form now automatically unchecks

@@ -145,7 +145,9 @@ The CameraCut form has a **Settings** button. It opens a VBA form with:
 - **Use machine force/speed**;
 - tool (`P0`/`P1`), force, speed and order for
   black/green/yellow/red/other; Tool and Order are dropdowns (Order can
-  also be typed).
+  also be typed). Order values must be unique: choosing an order already
+  used by another colour swaps the two colours' orders, and Save rejects
+  duplicates.
 
 **Save** writes `~/.config/cameracut/color_rules.ini`. The converter reads
 this file and it takes precedence over the equivalent fields in
