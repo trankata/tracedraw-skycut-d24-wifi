@@ -32,7 +32,6 @@ $env:HOME = $HomeDir
 
 Copy-Item (Join-Path $Files "d24_watch.py") $Cfg -Force
 Copy-Item (Join-Path $Files "d24_svg.py")  $Cfg -Force
-Copy-Item (Join-Path $Files "cameracut_settings.py") $Cfg -Force
 if (-not (Test-Path (Join-Path $Cfg "watch.json"))) {
     Copy-Item (Join-Path $Files "watch.json") $Cfg -Force
 }

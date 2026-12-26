@@ -915,6 +915,35 @@ def shape_contours(el, mm_per_px):
     return out
 
 
+def load_vba_color_file(cfg, config_path):
+    """Merge color_rules.ini written by the TraceDraw VBA settings form."""
+    p = Path(config_path).with_name("color_rules.ini")
+    if not p.exists():
+        return cfg
+    rules = {}
+    try:
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip().lower()
+            val = val.strip()
+            if key == "use_colors":
+                cfg["use_colors"] = val in ("1", "true", "True", "yes")
+            elif key == "use_machine_fs":
+                cfg["use_machine_fs"] = val in ("1", "true", "True", "yes")
+            elif key in ("black", "green", "yellow", "red", "other"):
+                a = [x.strip() for x in val.split(",")]
+                if len(a) >= 4:
+                    rules[key] = {"tool": a[0].upper(), "force": int(float(a[1])),
+                                  "speed": int(float(a[2])), "seq": float(a[3])}
+    except (OSError, ValueError):
+        return cfg
+    if rules:
+        cfg["color_rules"] = rules
+    return cfg
+
+
 def convert(svg_path, out_path, cfg):
     svg = se.SVG.parse(str(svg_path))
     mm = MM_PER_PX
@@ -1083,6 +1112,7 @@ def main():
                 cfg.update(extra)
     except Exception:
         pass
+    cfg = load_vba_color_file(cfg, a.config)
     n = convert(a.svg, a.out, cfg)
     print(f"CameraCut: wrote {n} bytes to {a.out}")
 

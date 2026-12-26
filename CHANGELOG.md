@@ -2,8 +2,9 @@
 
 ## 2026-12-26
 
-- Added the CameraCut D24 Settings GUI (General/Colors tabs, writes
-  `watch.json`, syncs `form.ini`).
+- Added per-colour VBA Settings form inside TraceDraw and a Settings button
+  in CameraCut; writes `color_rules.ini`.
+
 
 - Added optional per-colour D24 settings in `watch.json`
   (`use_colors`, `color_rules`: tool/force/speed/seq).

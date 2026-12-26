@@ -165,6 +165,14 @@ Begin VB.Form frmCameraCut
       Top             =   5880
       Width           =   1200
    End
+   Begin VB.CommandButton cmdSettings
+      Caption         =   "Settings"
+      Height          =   375
+      Left            =   240
+      TabIndex        =   21
+      Top             =   3600
+      Width           =   1800
+   End
 End
 Attribute VB_Name = "frmCameraCut"
 Attribute VB_GlobalNameSpace = False
@@ -207,4 +215,8 @@ RemoveCameraCutMarks
 End Sub
 Private Sub cmdClose_Click()
 Unload Me
+End Sub
+
+Private Sub cmdSettings_Click()
+    frmSettings.Show 0
 End Sub

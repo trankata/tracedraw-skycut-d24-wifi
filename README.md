@@ -137,29 +137,19 @@ nominal: a 20 mm slit stays 20 mm.
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
 
-### Settings window
+### Settings in TraceDraw
 
-Open the desktop launcher **CameraCut D24 Settings** (installed by
-`install.sh`), or run:
+The CameraCut form has a **Settings** button. It opens a VBA form with:
 
-```bash
-python3 ~/.config/cameracut/cameracut_settings.py
-```
-
-On Windows use `windows\settings.bat`.
-
-It has two tabs:
-
-- **General** — IP/port, knife offset, overcut, mark settings, global
-  force/speed, and the checkboxes **Use per-colour settings** and
-  **Use machine force/speed**.
-- **Colors** — tool (`P0`/`P1`), force, speed and order for
+- **Use per-colour settings**;
+- **Use machine force/speed**;
+- tool (`P0`/`P1`), force, speed and order for
   black/green/yellow/red/other.
 
-The window writes `watch.json` and keeps the connection/knife/overcut
-values in `form.ini` in sync for the VBA form. Close the TraceDraw form
-before editing, otherwise its **Save settings** can overwrite `form.ini`.
-No material profiles are used: you edit the current values directly.
+**Save** writes `~/.config/cameracut/color_rules.ini`. The converter reads
+this file and it takes precedence over the equivalent fields in
+`watch.json`. There are no material profiles and no separate desktop
+program. Knife/overcut/marks/host stay in the CameraCut form.
 
 `use_colors: true` enables per-colour cutting (for example a kiss-cut).
 
@@ -171,8 +161,8 @@ No material profiles are used: you edit the current values directly.
 - `use_machine_fs` must be `false` for per-colour `FS`/`VS` to be sent;
   with `true` the D24 panel settings win.
 - `use_colors: false` keeps the old behaviour (black P0, other P1, red last).
-- The VBA form does not write these fields; edit `watch.json` (or use a
-  settings UI later).
+- If you do not use the VBA Settings form, edit these values in
+  `watch.json` and leave `color_rules.ini` absent.
 
 `~/.config/cameracut/form.ini` — all settings written by the VBA form.
 The old `form.json` is still read if present, but `form.ini` wins.

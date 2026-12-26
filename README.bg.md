@@ -117,43 +117,21 @@ Watcher-ът се стартира веднага. При следващ login �
 `FS`/`VS` и D24 ползва настройките от панела си. Ако искаш стойностите от
 конфига, сложи `false`.
 
-## Различни цветове / kiss-cut
+## Настройки в TraceDraw
 
-## Прозорец за настройки
+В CameraCut формата има бутон **Settings**. Той отваря VBA форма с:
 
-Desktop иконата **CameraCut D24 Settings** (създадена от `install.sh`) или:
-
-```bash
-python3 ~/.config/cameracut/cameracut_settings.py
-```
-
-Под Windows: `windows\settings.bat`.
-
-Има два таба:
-
-- **General** — IP/port, knife, overcut, mark настройки, глобални force/speed
-  и чекбоксовете **Use per-colour settings** и **Use machine force/speed**;
-- **Colors** — tool (`P0`/`P1`), force, speed и order за
+- **Use per-colour settings**;
+- **Use machine force/speed**;
+- tool (`P0`/`P1`), force, speed и order за
   black/green/yellow/red/other.
 
-Прозорецът пише в `watch.json` и синхронизира host/port/knife/overcut в
-`form.ini` за VBA формата. Ако TraceDraw формата е отворена, нейният
-**Save settings** може да презапише `form.ini` — затвори я преди промяна.
-Няма профили по медии: редактират се текущите стойности.
+**Save** записва `~/.config/cameracut/color_rules.ini`. Конверторът го чете
+и той има приоритет пред съответните полета в `watch.json`. Няма профили
+по медии и няма отделна desktop програма. Knife/overcut/marks/host остават
+в CameraCut формата.
 
-`use_colors: true` включва per-color режим:
-
-```json
-"use_colors": true,
-"use_machine_fs": false,
-"color_rules": {
-  "black":  {"tool": "P0", "force": 40, "speed": 7, "seq": 1},
-  "green":  {"tool": "P1", "force": 20, "speed": 5, "seq": 2},
-  "yellow": {"tool": "P1", "force": 30, "speed": 6, "seq": 3},
-  "other":  {"tool": "P1", "force": 55, "speed": 7, "seq": 4},
-  "red":    {"tool": "P1", "force": 60, "speed": 4, "seq": 5}
-}
-```
+`use_colors: true` включва per-color режим (примерно kiss-cut).
 
 - `tool` е `P0` или `P1`;
 - `force` и `speed` са FS/VS за този цвят;
@@ -162,7 +140,8 @@ python3 ~/.config/cameracut/cameracut_settings.py
 - може и точен цвят като `"#ff8800"`;
 - при `use_machine_fs: true` FS/VS не се пращат и тези стойности нямат ефект;
 - `use_colors: false` пази старото поведение (black P0, other P1, red last);
-- VBA формата не пише тези полета — редактират се в `watch.json`.
+- Ако не ползваш VBA Settings формата, редактирай тези стойности в
+  `watch.json` и не оставяй `color_rules.ini`.
 
 Пример: натискът за `green` е 20, а за `red` — 60; `green` се реже преди
 `red`. Това е kiss-cut/различен натиск по цвят.
