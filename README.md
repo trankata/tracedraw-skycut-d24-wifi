@@ -109,6 +109,14 @@ first if you want new ones.
   "retries": 3,
   "retry_delay": 2.0,
   "use_machine_fs": true,
+  "use_colors": false,
+  "color_rules": {
+    "black":  {"tool": "P0", "force": 40, "speed": 7, "seq": 1},
+    "green":  {"tool": "P1", "force": 25, "speed": 7, "seq": 2},
+    "yellow": {"tool": "P1", "force": 25, "speed": 7, "seq": 3},
+    "other":  {"tool": "P1", "force": 55, "speed": 7, "seq": 4},
+    "red":    {"tool": "P1", "force": 52, "speed": 7, "seq": 5}
+  },
   "chunk_size": 64,
   "chunk_delay": 0.003,
   "send_timeout": 60
@@ -128,6 +136,19 @@ nominal: a 20 mm slit stays 20 mm.
 `use_machine_fs: true` sends no `FS`/`VS`; the cutter uses its own force and
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
+
+`use_colors: true` enables per-colour cutting (for example a kiss-cut).
+
+- Each rule has `tool` (`P0`/`P1`), `force`, `speed` and `seq` (cut order).
+- `black`, `green`, `yellow` and `red` are the built-in colour names;
+  `other` is the fallback. A rule key can also be an exact colour such as
+  `"#ff8800"`.
+- Higher `seq` is cut later. The default puts `red` last (seq 5).
+- `use_machine_fs` must be `false` for per-colour `FS`/`VS` to be sent;
+  with `true` the D24 panel settings win.
+- `use_colors: false` keeps the old behaviour (black P0, other P1, red last).
+- The VBA form does not write these fields; edit `watch.json` (or use a
+  settings UI later).
 
 `~/.config/cameracut/form.ini` — all settings written by the VBA form.
 The old `form.json` is still read if present, but `form.ini` wins.

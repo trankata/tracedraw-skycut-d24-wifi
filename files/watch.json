@@ -14,5 +14,38 @@
   "knife_mode": "pivot",
   "chunk_size": 64,
   "chunk_delay": 0.003,
-  "send_timeout": 60
+  "send_timeout": 60,
+  "use_colors": false,
+  "color_rules": {
+    "black": {
+      "tool": "P0",
+      "force": 40,
+      "speed": 7,
+      "seq": 1
+    },
+    "green": {
+      "tool": "P1",
+      "force": 25,
+      "speed": 7,
+      "seq": 2
+    },
+    "yellow": {
+      "tool": "P1",
+      "force": 25,
+      "speed": 7,
+      "seq": 3
+    },
+    "other": {
+      "tool": "P1",
+      "force": 55,
+      "speed": 7,
+      "seq": 4
+    },
+    "red": {
+      "tool": "P1",
+      "force": 52,
+      "speed": 7,
+      "seq": 5
+    }
+  }
 }

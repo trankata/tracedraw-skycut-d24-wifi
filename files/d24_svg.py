@@ -586,7 +586,7 @@ def _emit_contour(pts, page_w, page_h, up='U', down='D', close=False, overcut=0.
     return out
 
 
-def build_hpgl(crease, cuts, page_w, page_h, opts, mark_box=None):
+def build_hpgl(crease, cuts, page_w, page_h, opts, mark_box=None, groups=None):
     tf = {}
     if mark_box:
         x0, y0, x1, y1 = mark_box
@@ -621,7 +621,13 @@ def build_hpgl(crease, cuts, page_w, page_h, opts, mark_box=None):
         for c in contours:
             lines.extend(_emit_contour(c['pts'], page_w, page_h, up, down, close=c.get('closed', close), overcut=overcut, **tf))
 
-    if opts.crease_first:
+    if groups is not None:
+        for g in groups:
+            tool = int(g["tool"])
+            emit_group(g["contours"], tool, int(g["force"]), int(g["speed"]),
+                       close=(tool == 1),
+                       overcut=(opts.overcut_mm if tool == 1 else 0.0))
+    elif opts.crease_first:
         emit_group(crease, 0, opts.crease_force, opts.crease_speed, close=False, overcut=0.0)
         emit_group(cuts, 1, opts.cut_force, opts.cut_speed, close=True, overcut=opts.overcut_mm)
     else:
@@ -678,8 +684,11 @@ def _color(el):
 def _parse_color(c):
     """Return ('rgb', r, g, b) or ('cmyk', c, m, y, k), or None."""
     s = str(c).strip().lower()
-    if s in ("black", "red"):
-        return ("rgb", 0, 0, 0) if s == "black" else ("rgb", 255, 0, 0)
+    if s in ("black", "red", "green", "lime", "yellow"):
+        if s == "black": return ("rgb", 0, 0, 0)
+        if s == "red": return ("rgb", 255, 0, 0)
+        if s in ("green", "lime"): return ("rgb", 0, 255, 0)
+        return ("rgb", 255, 255, 0)
     if s.startswith("#"):
         h = s[1:]
         if len(h) in (3, 4):
@@ -747,6 +756,109 @@ def _is_red(c):
     return (h <= 20 or h >= 340) and sat >= 0.5 and val >= 0.25
 
 
+def _is_green(c):
+    v = _parse_color(c)
+    if v is None:
+        return False
+    if v[0] == "cmyk":
+        _, cy, mg, ye, k = v
+        return cy >= 0.40 and mg <= 0.35 and ye >= 0.40 and k <= 0.45
+    _, r, g, b = v
+    h, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    h *= 360.0
+    return 70 <= h <= 165 and sat >= 0.35 and val >= 0.20
+
+
+def _is_yellow(c):
+    v = _parse_color(c)
+    if v is None:
+        return False
+    if v[0] == "cmyk":
+        _, cy, mg, ye, k = v
+        return cy >= 0.30 and mg >= 0.15 and ye >= 0.45 and k <= 0.35
+    _, r, g, b = v
+    h, sat, val = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    h *= 360.0
+    return 35 <= h <= 75 and sat >= 0.35 and val >= 0.25
+
+
+def _color_rgb(v):
+    if v is None:
+        return None
+    if v[0] == "rgb":
+        return v[1], v[2], v[3]
+    _, cy, mg, ye, k = v
+    return (round(255 * (1 - cy) * (1 - k)),
+            round(255 * (1 - mg) * (1 - k)),
+            round(255 * (1 - ye) * (1 - k)))
+
+
+def _same_color(a, b):
+    ra, rb = _color_rgb(_parse_color(a)), _color_rgb(_parse_color(b))
+    if not ra or not rb:
+        return False
+    return all(abs(x - y) <= 8 for x, y in zip(ra, rb))
+
+
+def _rule_tool(v):
+    t = str(v).strip().upper()
+    if t in ("P0", "0", "TOOL0"):
+        return 0
+    if t in ("P1", "1", "TOOL1"):
+        return 1
+    raise ValueError("color rule tool must be P0 or P1")
+
+
+def color_rules(cfg):
+    cf = int(cfg.get("crease_force", 40))
+    cs = int(cfg.get("crease_speed", 7))
+    cutf = int(cfg.get("cut_force", 55))
+    cuts = int(cfg.get("cut_speed", 7))
+    rules = {
+        "black":  {"tool": 0, "force": cf,  "speed": cs,   "seq": 1},
+        "green":  {"tool": 1, "force": 25,  "speed": 7,    "seq": 2},
+        "yellow": {"tool": 1, "force": 25,  "speed": 7,    "seq": 3},
+        "other":  {"tool": 1, "force": cutf, "speed": cuts, "seq": 4},
+        "red":    {"tool": 1, "force": 52,  "speed": 7,    "seq": 5},
+    }
+    raw = cfg.get("color_rules") or cfg.get("colors") or {}
+    if not isinstance(raw, dict):
+        raise ValueError("color_rules must be an object")
+    for key, val in raw.items():
+        if not isinstance(val, dict):
+            raise ValueError(f"color rule {key!r} must be an object")
+        base = dict(rules.get(key, rules["other"]))
+        base.update(val)
+        base["tool"] = _rule_tool(base.get("tool", "P1"))
+        base["force"] = int(base.get("force", cutf))
+        base["speed"] = int(base.get("speed", cuts))
+        base["seq"] = float(base.get("seq", 4))
+        rules[key] = base
+    for r in rules.values():
+        r["tool"] = _rule_tool(r.get("tool", "P1"))
+    return rules
+
+
+def match_color_rule(col, rules):
+    col = col or ""
+    # Explicit colour rules win over the named/default rules.
+    for key, rule in rules.items():
+        k = str(key).lower()
+        if k in ("black", "green", "yellow", "red", "other"):
+            continue
+        if _same_color(col, key):
+            return key, rule
+    if _is_black(col) and "black" in rules:
+        return "black", rules["black"]
+    if _is_green(col) and "green" in rules:
+        return "green", rules["green"]
+    if _is_yellow(col) and "yellow" in rules:
+        return "yellow", rules["yellow"]
+    if _is_red(col) and "red" in rules:
+        return "red", rules["red"]
+    return "other", rules.get("other", {"tool": 1, "force": 55, "speed": 7, "seq": 4})
+
+
 def shape_contours(el, mm_per_px):
     p = se.Path(el)
     subs = []
@@ -809,6 +921,8 @@ def convert(svg_path, out_path, cfg):
     page_w = float(svg.width) * mm
     page_h = float(svg.height) * mm
     crease, cuts = [], []
+    color_paths = []
+    use_colors = bool(cfg.get("use_colors", False))
     mark = None
 
     # Walk the tree so a shape inherits its layer from its group. A CDR
@@ -858,12 +972,24 @@ def convert(svg_path, out_path, cfg):
             continue
         if not cs:
             continue
-        if _is_black(col):
+        if use_colors:
+            for c in cs:
+                c['color'] = col
+            color_paths.extend(cs)
+        elif _is_black(col):
             crease.extend(cs)
         else:
             for c in cs:
                 c['color'] = col
             cuts.extend(cs)
+
+    if use_colors:
+        rules = color_rules(cfg)
+        for c in color_paths:
+            key, rule = match_color_rule(c.get("color"), rules)
+            c["_rule"] = rule
+            c["_rule_key"] = key
+            (cuts if int(rule["tool"]) == 1 else crease).append(c)
 
     if not crease and not cuts:
         raise RuntimeError("no Cut paths found")
@@ -901,10 +1027,23 @@ def convert(svg_path, out_path, cfg):
             c['bbox'] = (min(xs), min(ys), max(xs), max(ys))
             c['cx'] = sum(xs) / len(xs)
             c['cy'] = sum(ys) / len(ys)
-    red = [c for c in cuts if _is_red(c.get('color', ''))]
-    other = [c for c in cuts if not _is_red(c.get('color', ''))]
-    cuts = order_contours(other, 'all_inner_first') + order_contours(red, 'all_inner_first')
-    crease.sort(key=lambda c: (c['cy'], c['cx']))
+    groups = None
+    if use_colors:
+        buckets = {}
+        for c in crease + cuts:
+            r = c["_rule"]
+            key = (float(r["seq"]), int(r["tool"]), int(r["force"]), int(r["speed"]))
+            buckets.setdefault(key, []).append(c)
+        groups = []
+        for key in sorted(buckets):
+            cs = order_contours(buckets[key], 'all_inner_first')
+            groups.append({"tool": key[1], "force": key[2], "speed": key[3],
+                           "seq": key[0], "contours": cs})
+    else:
+        red = [c for c in cuts if _is_red(c.get('color', ''))]
+        other = [c for c in cuts if not _is_red(c.get('color', ''))]
+        cuts = order_contours(other, 'all_inner_first') + order_contours(red, 'all_inner_first')
+        crease.sort(key=lambda c: (c['cy'], c['cx']))
 
     mark_box = None
     if mark:
@@ -920,7 +1059,7 @@ def convert(svg_path, out_path, cfg):
         cut_speed=int(cfg.get('cut_speed', 7)),
         use_machine_fs=bool(cfg.get('use_machine_fs', False)),
     )
-    text = build_hpgl(crease, cuts, page_w, page_h, opts, mark_box)
+    text = build_hpgl(crease, cuts, page_w, page_h, opts, mark_box, groups=groups)
     Path(out_path).write_text(text, encoding='ascii')
     return len(text)
 

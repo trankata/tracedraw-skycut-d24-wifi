@@ -61,4 +61,5 @@ windows\stop-watcher.bat
 
 - The VBA macro writes its settings to `%USERPROFILE%\.config\cameracut\form.ini`.
 - The watcher reads the same `form.ini`, so the IP/port set in the form is used.
+- Per-colour tool/force/speed/order settings live in `%USERPROFILE%\.config\cameracut\watch.json` (`use_colors`, `color_rules`); see the main README.
 - Linux install (`install.sh`) is unchanged and separate.
