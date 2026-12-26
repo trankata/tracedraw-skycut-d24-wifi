@@ -154,10 +154,11 @@ this file and it takes precedence over the equivalent fields in
 `watch.json`. There are no material profiles and no separate desktop
 program. Knife/overcut/marks/host stay in the CameraCut form.
 
-Enabling **Use per-colour settings** automatically unchecks **Use machine
-force/speed**. You can check it again if you deliberately want the D24
-panel force/speed; per-colour tool and order still apply, but per-colour
-force/speed are then ignored.
+The two checkboxes are mutually exclusive: **Use per-colour settings** and
+**Use machine force/speed** cannot both be on. Enabling per-colour
+automatically unchecks machine force/speed, and enabling machine
+force/speed automatically turns per-colour off (the old single-pressure
+mode).
 
 `use_colors: true` enables per-colour cutting (for example a kiss-cut).
 

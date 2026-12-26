@@ -135,10 +135,10 @@ Watcher-ът се стартира веднага. При следващ login �
 
 `use_colors: true` включва per-color режим (примерно kiss-cut).
 
-При включване на **Use per-colour settings** отметката **Use machine
-force/speed** се маха автоматично. Можеш да я сложиш отново, ако
-нарочно искаш силата/скоростта от панела: tool и order по цветове пак
-действат, но per-color force/speed се игнорират.
+Двете отметки са взаимно изключващи се: **Use per-colour settings** и
+**Use machine force/speed** не могат да са включени едновременно.
+Включването на per-colour маха machine force/speed, а включването на
+machine force/speed изключва per-colour (старият single-pressure режим).
 
 - `tool` е `P0` или `P1`;
 - `force` и `speed` са FS/VS за този цвят;

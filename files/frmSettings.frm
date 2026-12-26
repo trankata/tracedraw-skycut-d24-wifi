@@ -330,6 +330,12 @@ Private Sub chkUseColors_Click()
     End If
 End Sub
 
+Private Sub chkMachineFS_Click()
+    If chkMachineFS.Value = True Then
+        chkUseColors.Value = False
+    End If
+End Sub
+
 Private Sub InitCombos()
     Dim c As Variant, nm As String, i As Integer
     For Each c In Array("Black", "Green", "Yellow", "Red", "Other")
@@ -394,6 +400,10 @@ Private Sub SetRow(c As String, t As String, f As String, s As String, q As Stri
 End Sub
 
 Private Sub cmdSave_Click()
+    If chkUseColors.Value = True And chkMachineFS.Value = True Then
+        MsgBox "Choose per-colour settings or machine force/speed, not both."
+        Exit Sub
+    End If
     Dim colors As Variant, i As Integer
     Dim c As String, nm As String, t As String, f As String, s As String, q As String
     Dim seen As String

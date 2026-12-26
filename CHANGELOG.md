@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- The per-colour and machine force/speed checkboxes are now mutually exclusive.
+
 - Order in the VBA Settings form must be unique; choosing a used order
   swaps it with the previous one and Save refuses duplicates.
 
