@@ -2,6 +2,9 @@
 
 ## 2026-12-26
 
+- Enabling per-colour settings in the VBA form now automatically unchecks
+  Use machine force/speed.
+
 - Added per-colour VBA Settings form inside TraceDraw and a Settings button
   in CameraCut; writes `color_rules.ini`.
 

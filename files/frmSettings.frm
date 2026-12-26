@@ -307,6 +307,12 @@ Private Sub UserForm_Initialize()
     Close #1
 End Sub
 
+Private Sub chkUseColors_Click()
+    If chkUseColors.Value = True Then
+        chkMachineFS.Value = False
+    End If
+End Sub
+
 Private Sub SetDefaults()
     chkUseColors.Value = False
     chkMachineFS.Value = True
