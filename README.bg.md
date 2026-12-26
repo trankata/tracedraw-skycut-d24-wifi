@@ -119,6 +119,28 @@ Watcher-ът се стартира веднага. При следващ login �
 
 ## Различни цветове / kiss-cut
 
+## Прозорец за настройки
+
+Desktop иконата **CameraCut D24 Settings** (създадена от `install.sh`) или:
+
+```bash
+python3 ~/.config/cameracut/cameracut_settings.py
+```
+
+Под Windows: `windows\settings.bat`.
+
+Има два таба:
+
+- **General** — IP/port, knife, overcut, mark настройки, глобални force/speed
+  и чекбоксовете **Use per-colour settings** и **Use machine force/speed**;
+- **Colors** — tool (`P0`/`P1`), force, speed и order за
+  black/green/yellow/red/other.
+
+Прозорецът пише в `watch.json` и синхронизира host/port/knife/overcut в
+`form.ini` за VBA формата. Ако TraceDraw формата е отворена, нейният
+**Save settings** може да презапише `form.ini` — затвори я преди промяна.
+Няма профили по медии: редактират се текущите стойности.
+
 `use_colors: true` включва per-color режим:
 
 ```json

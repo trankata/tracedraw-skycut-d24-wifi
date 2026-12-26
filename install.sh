@@ -44,6 +44,7 @@ chmod +x "$CFG/d24_watch_loop.sh"
 
 # Standalone SVG -> D24 converter (no Inkscape needed).
 cp "$FILES/d24_svg.py" "$CFG/d24_svg.py"
+cp "$FILES/cameracut_settings.py" "$CFG/cameracut_settings.py"
 rm -rf "$CFG/vendor"
 mkdir -p "$CFG/vendor"
 cp -a "$FILES/vendor/svgelements" "$CFG/vendor/"
@@ -80,6 +81,19 @@ Categories=Utility;
 EOF
 chmod +x "$DESKTOP_DIR/Start CameraCut Watcher.desktop"
 
+# Settings launcher.
+cat > "$DESKTOP_DIR/CameraCut D24 Settings.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=CameraCut D24 Settings
+Comment=Edit CameraCut D24 colours, knife, force and speed
+Exec=python3 "$CFG/cameracut_settings.py"
+Terminal=false
+Icon=preferences-system
+Categories=Utility;
+EOF
+chmod +x "$DESKTOP_DIR/CameraCut D24 Settings.desktop"
+
 # Start it now unless asked not to or already running.
 if [ "${CAMERACUT_NO_START:-0}" != "1" ]; then
   if ! pgrep -f "$CFG/d24_watch.py" >/dev/null 2>&1; then
@@ -102,6 +116,7 @@ Installed:
   VBA files   $VBA_DIR (fallback)
   macro       $TRACE_MACROS/frmCameraCut.gms
   converter   $CFG/d24_svg.py (standalone, no Inkscape)
+  settings    CameraCut D24 Settings.desktop
 
 Next:
   1. Start TraceDraw. The macro is already in $TRACE_MACROS.

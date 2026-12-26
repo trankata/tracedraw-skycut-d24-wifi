@@ -50,6 +50,13 @@ Use the IP shown on the D24 panel/router; the default port is `8080`.
 
 Sent jobs are moved to `%USERPROFILE%\.cut-out\sent`.
 
+## Settings
+
+Run `windows\settings.bat` (after installing Python) to edit the current
+per-colour tool/force/speed/order, knife/overcut, IP/port and
+`use_machine_fs`. It writes `%USERPROFILE%\.config\cameracut\watch.json`
+and keeps `form.ini` in sync. No material profiles are used.
+
 ## Start/stop manually
 
 ```bat

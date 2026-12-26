@@ -137,6 +137,30 @@ nominal: a 20 mm slit stays 20 mm.
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
 
+### Settings window
+
+Open the desktop launcher **CameraCut D24 Settings** (installed by
+`install.sh`), or run:
+
+```bash
+python3 ~/.config/cameracut/cameracut_settings.py
+```
+
+On Windows use `windows\settings.bat`.
+
+It has two tabs:
+
+- **General** — IP/port, knife offset, overcut, mark settings, global
+  force/speed, and the checkboxes **Use per-colour settings** and
+  **Use machine force/speed**.
+- **Colors** — tool (`P0`/`P1`), force, speed and order for
+  black/green/yellow/red/other.
+
+The window writes `watch.json` and keeps the connection/knife/overcut
+values in `form.ini` in sync for the VBA form. Close the TraceDraw form
+before editing, otherwise its **Save settings** can overwrite `form.ini`.
+No material profiles are used: you edit the current values directly.
+
 `use_colors: true` enables per-colour cutting (for example a kiss-cut).
 
 - Each rule has `tool` (`P0`/`P1`), `force`, `speed` and `seq` (cut order).
