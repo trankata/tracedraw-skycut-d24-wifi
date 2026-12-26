@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- Tool and Order in the VBA Settings form are dropdowns.
+
 - Enabling per-colour settings in the VBA form now automatically unchecks
   Use machine force/speed.
 

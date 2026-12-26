@@ -69,7 +69,8 @@ Begin VB.Form frmSettings
       Top             =   1050
       Width           =   1200
    End
-   Begin VB.TextBox txtBlackTool
+   Begin VB.ComboBox txtBlackTool
+      Style           =   2
       Height          =   285
       Left            =   1700
       TabIndex        =   8
@@ -90,7 +91,8 @@ Begin VB.Form frmSettings
       Top             =   1050
       Width           =   600
    End
-   Begin VB.TextBox txtBlackSeq
+   Begin VB.ComboBox txtBlackSeq
+      Style           =   0
       Height          =   285
       Left            =   4100
       TabIndex        =   11
@@ -105,7 +107,8 @@ Begin VB.Form frmSettings
       Top             =   1430
       Width           =   1200
    End
-   Begin VB.TextBox txtGreenTool
+   Begin VB.ComboBox txtGreenTool
+      Style           =   2
       Height          =   285
       Left            =   1700
       TabIndex        =   13
@@ -126,7 +129,8 @@ Begin VB.Form frmSettings
       Top             =   1430
       Width           =   600
    End
-   Begin VB.TextBox txtGreenSeq
+   Begin VB.ComboBox txtGreenSeq
+      Style           =   0
       Height          =   285
       Left            =   4100
       TabIndex        =   16
@@ -141,7 +145,8 @@ Begin VB.Form frmSettings
       Top             =   1810
       Width           =   1200
    End
-   Begin VB.TextBox txtYellowTool
+   Begin VB.ComboBox txtYellowTool
+      Style           =   2
       Height          =   285
       Left            =   1700
       TabIndex        =   18
@@ -162,7 +167,8 @@ Begin VB.Form frmSettings
       Top             =   1810
       Width           =   600
    End
-   Begin VB.TextBox txtYellowSeq
+   Begin VB.ComboBox txtYellowSeq
+      Style           =   0
       Height          =   285
       Left            =   4100
       TabIndex        =   21
@@ -177,7 +183,8 @@ Begin VB.Form frmSettings
       Top             =   2190
       Width           =   1200
    End
-   Begin VB.TextBox txtRedTool
+   Begin VB.ComboBox txtRedTool
+      Style           =   2
       Height          =   285
       Left            =   1700
       TabIndex        =   23
@@ -198,7 +205,8 @@ Begin VB.Form frmSettings
       Top             =   2190
       Width           =   600
    End
-   Begin VB.TextBox txtRedSeq
+   Begin VB.ComboBox txtRedSeq
+      Style           =   0
       Height          =   285
       Left            =   4100
       TabIndex        =   26
@@ -213,7 +221,8 @@ Begin VB.Form frmSettings
       Top             =   2570
       Width           =   1200
    End
-   Begin VB.TextBox txtOtherTool
+   Begin VB.ComboBox txtOtherTool
+      Style           =   2
       Height          =   285
       Left            =   1700
       TabIndex        =   28
@@ -234,7 +243,8 @@ Begin VB.Form frmSettings
       Top             =   2570
       Width           =   600
    End
-   Begin VB.TextBox txtOtherSeq
+   Begin VB.ComboBox txtOtherSeq
+      Style           =   0
       Height          =   285
       Left            =   4100
       TabIndex        =   31
@@ -276,6 +286,7 @@ Private Function CfgFile() As String
 End Function
 
 Private Sub UserForm_Initialize()
+    InitCombos
     SetDefaults
     Dim f As Integer, line As String, pos As Integer
     Dim key As String, val As String, a As Variant
@@ -311,6 +322,23 @@ Private Sub chkUseColors_Click()
     If chkUseColors.Value = True Then
         chkMachineFS.Value = False
     End If
+End Sub
+
+Private Sub InitCombos()
+    Dim c As Variant, nm As String, i As Integer
+    For Each c In Array("Black", "Green", "Yellow", "Red", "Other")
+        InitCombo "txt" & c & "Tool", Array("P0", "P1")
+        InitCombo "txt" & c & "Seq", Array("1", "2", "3", "4", "5", "6", "7", "8", "9", "10")
+    Next c
+End Sub
+
+Private Sub InitCombo(nm As String, items As Variant)
+    Dim cb As Object, i As Integer
+    Set cb = Me.Controls(nm)
+    cb.Clear
+    For i = LBound(items) To UBound(items)
+        cb.AddItem items(i)
+    Next i
 End Sub
 
 Private Sub SetDefaults()
