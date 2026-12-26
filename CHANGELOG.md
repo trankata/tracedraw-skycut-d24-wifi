@@ -2,6 +2,9 @@
 
 ## 2026-12-26
 
+- Moved the per-colour/machine mode checkboxes to the main CameraCut form;
+  Settings is disabled in machine mode.
+
 - The per-colour and machine force/speed checkboxes are now mutually exclusive.
 
 - Order in the VBA Settings form must be unique; choosing a used order

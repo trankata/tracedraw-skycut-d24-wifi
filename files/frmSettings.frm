@@ -5,22 +5,6 @@ Begin VB.Form frmSettings
    ClientLeft      =   120
    ClientTop       =   465
    ClientWidth     =   7200
-   Begin VB.CheckBox chkUseColors
-      Caption         =   "Use per-colour settings"
-      Height          =   300
-      Left            =   240
-      TabIndex        =   0
-      Top             =   180
-      Width           =   3000
-   End
-   Begin VB.CheckBox chkMachineFS
-      Caption         =   "Use machine force/speed"
-      Height          =   300
-      Left            =   3600
-      TabIndex        =   1
-      Top             =   180
-      Width           =   3300
-   End
    Begin VB.Label lblColor
       Caption         =   "Color"
       Height          =   240
@@ -309,31 +293,13 @@ Private Sub UserForm_Initialize()
         If pos > 0 Then
             key = LCase(Trim(Left(line, pos - 1)))
             val = Trim(Mid(line, pos + 1))
-            If key = "use_colors" Then
-                chkUseColors.Value = (val = "1" Or LCase(val) = "true")
-            ElseIf key = "use_machine_fs" Then
-                chkMachineFS.Value = (val = "1" Or LCase(val) = "true")
-            Else
-                a = Split(val, ",")
-                If UBound(a) >= 3 Then
-                    SetRow key, Trim(a(0)), Trim(a(1)), Trim(a(2)), Trim(a(3))
-                End If
+            a = Split(val, ",")
+            If UBound(a) >= 3 Then
+                SetRow key, Trim(a(0)), Trim(a(1)), Trim(a(2)), Trim(a(3))
             End If
         End If
     Loop
     Close #1
-End Sub
-
-Private Sub chkUseColors_Click()
-    If chkUseColors.Value = True Then
-        chkMachineFS.Value = False
-    End If
-End Sub
-
-Private Sub chkMachineFS_Click()
-    If chkMachineFS.Value = True Then
-        chkUseColors.Value = False
-    End If
 End Sub
 
 Private Sub InitCombos()
@@ -381,8 +347,6 @@ Private Sub SeqChanged(idx As Integer)
 End Sub
 
 Private Sub SetDefaults()
-    chkUseColors.Value = False
-    chkMachineFS.Value = True
     SetRow "black", "P0", "40", "7", "1"
     SetRow "green", "P1", "25", "7", "2"
     SetRow "yellow", "P1", "25", "7", "3"
@@ -400,10 +364,9 @@ Private Sub SetRow(c As String, t As String, f As String, s As String, q As Stri
 End Sub
 
 Private Sub cmdSave_Click()
-    If chkUseColors.Value = True And chkMachineFS.Value = True Then
-        MsgBox "Choose per-colour settings or machine force/speed, not both."
-        Exit Sub
-    End If
+    Dim uc As Boolean, um As Boolean
+    ReadMode uc, um
+    If uc And um Then um = False
     Dim colors As Variant, i As Integer
     Dim c As String, nm As String, t As String, f As String, s As String, q As String
     Dim seen As String
@@ -436,8 +399,8 @@ Private Sub cmdSave_Click()
         If seen = "" Then seen = q Else seen = seen & "," & q
     Next i
     Open CfgFile For Output As #1
-    If chkUseColors.Value = True Then Print #1, "use_colors=1" Else Print #1, "use_colors=0"
-    If chkMachineFS.Value = True Then Print #1, "use_machine_fs=1" Else Print #1, "use_machine_fs=0"
+    If uc Then Print #1, "use_colors=1" Else Print #1, "use_colors=0"
+    If um Then Print #1, "use_machine_fs=1" Else Print #1, "use_machine_fs=0"
     For i = 0 To UBound(colors)
         c = colors(i)
         nm = UCase(Left(c, 1)) & Mid(c, 2)

@@ -1,6 +1,57 @@
 Attribute VB_Name = "CameraCutMacros"
 Option Explicit
 
+Public Function ColorCfgFile() As String
+    ColorCfgFile = Environ("HOME") & "/.config/cameracut/color_rules.ini"
+End Function
+
+Public Sub ReadMode(ByRef uc As Boolean, ByRef um As Boolean)
+    Dim f As Integer, line As String, pos As Integer, k As String, v As String
+    uc = False
+    um = True
+    On Error Resume Next
+    Open ColorCfgFile For Input As #1
+    If Err.Number <> 0 Then
+        On Error GoTo 0
+        Exit Sub
+    End If
+    On Error GoTo 0
+    Do Until EOF(1)
+        Line Input #1, line
+        pos = InStr(line, "=")
+        If pos > 0 Then
+            k = LCase(Trim(Left(line, pos - 1)))
+            v = Trim(Mid(line, pos + 1))
+            If k = "use_colors" Then uc = (v = "1" Or LCase(v) = "true")
+            If k = "use_machine_fs" Then um = (v = "1" Or LCase(v) = "true")
+        End If
+    Loop
+    Close #1
+End Sub
+
+Public Sub SaveMode(ByVal uc As Boolean, ByVal um As Boolean)
+    Dim f As Integer, line As String, rest As String, pos As Integer, k As String
+    On Error Resume Next
+    Open ColorCfgFile For Input As #1
+    If Err.Number = 0 Then
+        Do Until EOF(1)
+            Line Input #1, line
+            pos = InStr(line, "=")
+            If pos > 0 Then
+                k = LCase(Trim(Left(line, pos - 1)))
+                If k <> "use_colors" And k <> "use_machine_fs" Then rest = rest & line & vbCrLf
+            End If
+        Loop
+        Close #1
+    End If
+    On Error GoTo 0
+    Open ColorCfgFile For Output As #1
+    If uc Then Print #1, "use_colors=1" Else Print #1, "use_colors=0"
+    If um Then Print #1, "use_machine_fs=1" Else Print #1, "use_machine_fs=0"
+    If rest <> "" Then Print #1, rest;
+    Close #1
+End Sub
+
 Public Sub ShowCameraCut()
     frmCameraCut.Show 0
 End Sub

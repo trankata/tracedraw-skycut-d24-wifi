@@ -139,26 +139,26 @@ speeds from this file.
 
 ### Settings in TraceDraw
 
-The CameraCut form has a **Settings** button. It opens a VBA form with:
+The main CameraCut form has the two mode checkboxes:
 
 - **Use per-colour settings**;
-- **Use machine force/speed**;
-- tool (`P0`/`P1`), force, speed and order for
-  black/green/yellow/red/other; Tool and Order are dropdowns (Order can
-  also be typed). Order values must be unique: choosing an order already
-  used by another colour swaps the two colours' orders, and Save rejects
-  duplicates.
+- **Use machine force/speed**.
+
+They are mutually exclusive. Enabling per-colour unchecks machine
+force/speed and enables the **Settings** button. Enabling machine
+force/speed turns per-colour off and disables the **Settings** button
+(the old single-pressure mode).
+
+The **Settings** button opens the VBA form for the colors. It contains
+tool (`P0`/`P1`), force, speed and order for
+black/green/yellow/red/other. Tool and Order are dropdowns (Order can also
+be typed). Order values must be unique: choosing an order already used by
+another colour swaps the two colours' orders, and Save rejects duplicates.
 
 **Save** writes `~/.config/cameracut/color_rules.ini`. The converter reads
 this file and it takes precedence over the equivalent fields in
 `watch.json`. There are no material profiles and no separate desktop
 program. Knife/overcut/marks/host stay in the CameraCut form.
-
-The two checkboxes are mutually exclusive: **Use per-colour settings** and
-**Use machine force/speed** cannot both be on. Enabling per-colour
-automatically unchecks machine force/speed, and enabling machine
-force/speed automatically turns per-colour off (the old single-pressure
-mode).
 
 `use_colors: true` enables per-colour cutting (for example a kiss-cut).
 

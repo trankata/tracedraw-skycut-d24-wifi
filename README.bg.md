@@ -119,14 +119,21 @@ Watcher-ът се стартира веднага. При следващ login �
 
 ## Настройки в TraceDraw
 
-В CameraCut формата има бутон **Settings**. Той отваря VBA форма с:
+В главната CameraCut форма има двете чекбокс отметки:
 
 - **Use per-colour settings**;
-- **Use machine force/speed**;
-- tool (`P0`/`P1`), force, speed и order за
-  black/green/yellow/red/other; Tool и Order са dropdown-и (Order може и
-  да се въведе ръчно). Order трябва да е уникален: при избор на заета
-  стойност двата цвята си разменят реда; Save отказва дубликати.
+- **Use machine force/speed**.
+
+Те са взаимно изключващи се. Включването на per-colour маха machine
+force/speed и активира бутона **Settings**. Включването на machine
+force/speed изключва per-colour и деактивира бутона **Settings** (старият
+single-pressure режим).
+
+Бутонът **Settings** отваря VBA формата за цветовете. Тя съдържа tool
+(`P0`/`P1`), force, speed и order за black/green/yellow/red/other. Tool и
+Order са dropdown-и (Order може и да се въведе ръчно). Order трябва да е
+уникален: при избор на заета стойност двата цвята си разменят реда;
+Save отказва дубликати.
 
 **Save** записва `~/.config/cameracut/color_rules.ini`. Конверторът го чете
 и той има приоритет пред съответните полета в `watch.json`. Няма профили
@@ -134,11 +141,6 @@ Watcher-ът се стартира веднага. При следващ login �
 в CameraCut формата.
 
 `use_colors: true` включва per-color режим (примерно kiss-cut).
-
-Двете отметки са взаимно изключващи се: **Use per-colour settings** и
-**Use machine force/speed** не могат да са включени едновременно.
-Включването на per-colour маха machine force/speed, а включването на
-machine force/speed изключва per-colour (старият single-pressure режим).
 
 - `tool` е `P0` или `P1`;
 - `force` и `speed` са FS/VS за този цвят;

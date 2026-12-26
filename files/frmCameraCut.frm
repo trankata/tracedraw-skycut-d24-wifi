@@ -170,8 +170,32 @@ Begin VB.Form frmCameraCut
       Height          =   375
       Left            =   240
       TabIndex        =   21
-      Top             =   3600
+      Top             =   4440
       Width           =   1800
+   End
+   Begin VB.Label lblMode
+      Caption         =   "Mode"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   22
+      Top             =   3240
+      Width           =   2000
+   End
+   Begin VB.CheckBox chkUseColors
+      Caption         =   "Use per-colour settings"
+      Height          =   300
+      Left            =   240
+      TabIndex        =   23
+      Top             =   3600
+      Width           =   3000
+   End
+   Begin VB.CheckBox chkMachineFS
+      Caption         =   "Use machine force/speed"
+      Height          =   300
+      Left            =   240
+      TabIndex        =   24
+      Top             =   4020
+      Width           =   3000
    End
 End
 Attribute VB_Name = "frmCameraCut"
@@ -181,6 +205,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub UserForm_Initialize()
 Dim p$,h$,pt$,k$,o$,d$,ar$,th$,tr$
+Dim bUC As Boolean, bUM As Boolean
 p=Environ("HOME") & "/.config/cameracut/"
 txtHost.Text="192.168.0.233":txtPort.Text="8080":txtKnife.Text="0.30":txtOvercut.Text="1.00"
 Me.Caption="P0 black(crease),P1 other,red last(cut)"
@@ -188,13 +213,22 @@ Open p & "form.ini" For Input As #1
 Input #1,h,pt,k,o,d,ar,th,tr
 Close #1
 txtHost.Text=h:txtPort.Text=pt:txtKnife.Text=k:txtOvercut.Text=o:txtDist.Text=d:txtArm.Text=ar:txtThick.Text=th:txtTri.Text=tr
+ReadMode bUC, bUM
+chkUseColors.Value=bUC
+chkMachineFS.Value=bUM
+If chkUseColors.Value=True And chkMachineFS.Value=True Then
+    chkMachineFS.Value=False
+    SaveMode True, False
+End If
+UpdateMode
 End Sub
 
 Private Sub cmdApply_Click()
-Dim p$:p=Environ("HOME") & "/.config/cameracut/"
-Open p & "form.ini" For Output As #1
-Write #1,txtHost.Text,txtPort.Text,txtKnife.Text,txtOvercut.Text,txtDist.Text,txtArm.Text,txtThick.Text,txtTri.Text
-Close #1
+    Dim p$:p=Environ("HOME") & "/.config/cameracut/"
+    Open p & "form.ini" For Output As #1
+    Write #1,txtHost.Text,txtPort.Text,txtKnife.Text,txtOvercut.Text,txtDist.Text,txtArm.Text,txtThick.Text,txtTri.Text
+    Close #1
+    SaveMode CBool(chkUseColors.Value), CBool(chkMachineFS.Value)
 End Sub
 
 Private Sub cmdSend_Click()
@@ -205,6 +239,22 @@ name=home & "/.cut-out/queue/job-" & Format(Now,"yyyymmdd-hhnnss") & ".svg"
 tmp=name & ".tmp.svg":ActiveDocument.Export tmp,"SVG":Name tmp As name
 .Printable=False
 End With
+End Sub
+
+Private Sub chkUseColors_Click()
+    If chkUseColors.Value = True Then chkMachineFS.Value = False
+    SaveMode CBool(chkUseColors.Value), CBool(chkMachineFS.Value)
+    UpdateMode
+End Sub
+
+Private Sub chkMachineFS_Click()
+    If chkMachineFS.Value = True Then chkUseColors.Value = False
+    SaveMode CBool(chkUseColors.Value), CBool(chkMachineFS.Value)
+    UpdateMode
+End Sub
+
+Private Sub UpdateMode()
+    cmdSettings.Enabled = chkUseColors.Value
 End Sub
 
 Private Sub cmdMarks_Click()
@@ -218,5 +268,5 @@ Unload Me
 End Sub
 
 Private Sub cmdSettings_Click()
-    frmSettings.Show 0
+    If chkUseColors.Value = True Then frmSettings.Show 0
 End Sub
