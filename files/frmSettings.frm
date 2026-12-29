@@ -59,21 +59,21 @@ Begin VB.Form frmSettings
       Left            =   1700
       TabIndex        =   8
       Top             =   1050
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtBlackForce
       Height          =   285
       Left            =   2500
       TabIndex        =   9
       Top             =   1050
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtBlackSpeed
       Height          =   285
       Left            =   3300
       TabIndex        =   10
       Top             =   1050
-      Width           =   600
+      Width           =   800
    End
    Begin VB.ComboBox txtBlackSeq
       Style           =   0
@@ -81,7 +81,7 @@ Begin VB.Form frmSettings
       Left            =   4100
       TabIndex        =   11
       Top             =   1050
-      Width           =   600
+      Width           =   1200
    End
    Begin VB.Label lblGreen
       Caption         =   "green"
@@ -97,21 +97,21 @@ Begin VB.Form frmSettings
       Left            =   1700
       TabIndex        =   13
       Top             =   1430
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtGreenForce
       Height          =   285
       Left            =   2500
       TabIndex        =   14
       Top             =   1430
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtGreenSpeed
       Height          =   285
       Left            =   3300
       TabIndex        =   15
       Top             =   1430
-      Width           =   600
+      Width           =   800
    End
    Begin VB.ComboBox txtGreenSeq
       Style           =   0
@@ -119,7 +119,7 @@ Begin VB.Form frmSettings
       Left            =   4100
       TabIndex        =   16
       Top             =   1430
-      Width           =   600
+      Width           =   1200
    End
    Begin VB.Label lblYellow
       Caption         =   "yellow"
@@ -135,21 +135,21 @@ Begin VB.Form frmSettings
       Left            =   1700
       TabIndex        =   18
       Top             =   1810
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtYellowForce
       Height          =   285
       Left            =   2500
       TabIndex        =   19
       Top             =   1810
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtYellowSpeed
       Height          =   285
       Left            =   3300
       TabIndex        =   20
       Top             =   1810
-      Width           =   600
+      Width           =   800
    End
    Begin VB.ComboBox txtYellowSeq
       Style           =   0
@@ -157,7 +157,7 @@ Begin VB.Form frmSettings
       Left            =   4100
       TabIndex        =   21
       Top             =   1810
-      Width           =   600
+      Width           =   1200
    End
    Begin VB.Label lblRed
       Caption         =   "red"
@@ -173,21 +173,21 @@ Begin VB.Form frmSettings
       Left            =   1700
       TabIndex        =   23
       Top             =   2190
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtRedForce
       Height          =   285
       Left            =   2500
       TabIndex        =   24
       Top             =   2190
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtRedSpeed
       Height          =   285
       Left            =   3300
       TabIndex        =   25
       Top             =   2190
-      Width           =   600
+      Width           =   800
    End
    Begin VB.ComboBox txtRedSeq
       Style           =   0
@@ -195,7 +195,7 @@ Begin VB.Form frmSettings
       Left            =   4100
       TabIndex        =   26
       Top             =   2190
-      Width           =   600
+      Width           =   1200
    End
    Begin VB.Label lblOther
       Caption         =   "other"
@@ -211,21 +211,21 @@ Begin VB.Form frmSettings
       Left            =   1700
       TabIndex        =   28
       Top             =   2570
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtOtherForce
       Height          =   285
       Left            =   2500
       TabIndex        =   29
       Top             =   2570
-      Width           =   600
+      Width           =   800
    End
    Begin VB.TextBox txtOtherSpeed
       Height          =   285
       Left            =   3300
       TabIndex        =   30
       Top             =   2570
-      Width           =   600
+      Width           =   800
    End
    Begin VB.ComboBox txtOtherSeq
       Style           =   0
@@ -233,7 +233,7 @@ Begin VB.Form frmSettings
       Left            =   4100
       TabIndex        =   31
       Top             =   2570
-      Width           =   600
+      Width           =   1200
    End
    Begin VB.Label lblNote
       Caption         =   "Order: higher value is cut later. Use machine force/speed ignores per-colour FS/VS. Tool must be P0 or P1."

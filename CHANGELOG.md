@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Widened the VBA Settings fields so Order=none fits.
+
 - Order defaults to none; colours with Order=none are skipped when cutting.
 
 - Added a Create layers button for Mark/Cut/Print.
