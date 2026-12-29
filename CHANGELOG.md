@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Order defaults to none; colours with Order=none are skipped when cutting.
+
 - Added a Create layers button for Mark/Cut/Print.
 
 - Add marks no longer creates Mark/Cut/Print layers when Cut has no

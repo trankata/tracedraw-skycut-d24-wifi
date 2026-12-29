@@ -306,7 +306,7 @@ Private Sub InitCombos()
     Dim c As Variant, nm As String, i As Integer
     For Each c In Array("Black", "Green", "Yellow", "Red", "Other")
         InitCombo "txt" & c & "Tool", Array("P0", "P1")
-        InitCombo "txt" & c & "Seq", Array("1", "2", "3", "4", "5", "6", "7", "8", "9", "10")
+        InitCombo "txt" & c & "Seq", Array("none", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10")
     Next c
 End Sub
 
@@ -334,7 +334,10 @@ Private Sub SeqChanged(idx As Integer)
     names = Array("black", "green", "yellow", "red", "other")
     nm = UCase(Left(names(idx), 1)) & Mid(names(idx), 2)
     newv = Trim(Me.Controls("txt" & nm & "Seq").Text)
-    If newv = "" Then Exit Sub
+    If newv = "" Or LCase(newv) = "none" Then
+        OldSeq(idx) = newv
+        Exit Sub
+    End If
     For i = 0 To UBound(names)
         If i <> idx Then
             otherNm = UCase(Left(names(i), 1)) & Mid(names(i), 2)
@@ -347,11 +350,11 @@ Private Sub SeqChanged(idx As Integer)
 End Sub
 
 Private Sub SetDefaults()
-    SetRow "black", "P0", "40", "7", "1"
-    SetRow "green", "P1", "25", "7", "2"
-    SetRow "yellow", "P1", "25", "7", "3"
-    SetRow "other", "P1", "55", "7", "4"
-    SetRow "red", "P1", "52", "7", "5"
+    SetRow "black", "P0", "40", "7", "none"
+    SetRow "green", "P1", "25", "7", "none"
+    SetRow "yellow", "P1", "25", "7", "none"
+    SetRow "other", "P1", "55", "7", "none"
+    SetRow "red", "P1", "52", "7", "none"
 End Sub
 
 Private Sub SetRow(c As String, t As String, f As String, s As String, q As String)
@@ -382,8 +385,12 @@ Private Sub cmdSave_Click()
             MsgBox c & ": tool must be P0 or P1."
             Exit Sub
         End If
-        If Not IsNumeric(f) Or Not IsNumeric(s) Or Not IsNumeric(q) Then
-            MsgBox c & ": force, speed and order must be numbers."
+        If Not IsNumeric(f) Or Not IsNumeric(s) Then
+            MsgBox c & ": force and speed must be numbers."
+            Exit Sub
+        End If
+        If LCase(q) <> "none" And Not IsNumeric(q) Then
+            MsgBox c & ": order must be none or a number."
             Exit Sub
         End If
     Next i
@@ -392,11 +399,13 @@ Private Sub cmdSave_Click()
         c = colors(i)
         nm = UCase(Left(c, 1)) & Mid(c, 2)
         q = Trim(Me.Controls("txt" & nm & "Seq").Text)
-        If InStr("," & seen & ",", "," & q & ",") > 0 Then
-            MsgBox "Order values must be unique."
-            Exit Sub
+        If LCase(q) <> "none" Then
+            If InStr("," & seen & ",", "," & q & ",") > 0 Then
+                MsgBox "Order values must be unique."
+                Exit Sub
+            End If
+            If seen = "" Then seen = q Else seen = seen & "," & q
         End If
-        If seen = "" Then seen = q Else seen = seen & "," & q
     Next i
     Open CfgFile For Output As #1
     If uc Then Print #1, "use_colors=1" Else Print #1, "use_colors=0"

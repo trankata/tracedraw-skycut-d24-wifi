@@ -809,6 +809,14 @@ def _rule_tool(v):
     raise ValueError("color rule tool must be P0 or P1")
 
 
+def _rule_seq(key, value):
+    if value is None:
+        return None
+    if isinstance(value, str) and value.strip().lower() in ("none", "", "auto"):
+        return None
+    return float(value)
+
+
 def color_rules(cfg):
     cf = int(cfg.get("crease_force", 40))
     cs = int(cfg.get("crease_speed", 7))
@@ -832,7 +840,7 @@ def color_rules(cfg):
         base["tool"] = _rule_tool(base.get("tool", "P1"))
         base["force"] = int(base.get("force", cutf))
         base["speed"] = int(base.get("speed", cuts))
-        base["seq"] = float(base.get("seq", 4))
+        base["seq"] = _rule_seq(key, base.get("seq", 4))
         rules[key] = base
     for r in rules.values():
         r["tool"] = _rule_tool(r.get("tool", "P1"))
@@ -936,7 +944,8 @@ def load_vba_color_file(cfg, config_path):
                 a = [x.strip() for x in val.split(",")]
                 if len(a) >= 4:
                     rules[key] = {"tool": a[0].upper(), "force": int(float(a[1])),
-                                  "speed": int(float(a[2])), "seq": float(a[3])}
+                                  "speed": int(float(a[2])),
+                                  "seq": _rule_seq(key, a[3])}
     except (OSError, ValueError):
         return cfg
     if rules:
@@ -1016,11 +1025,15 @@ def convert(svg_path, out_path, cfg):
         rules = color_rules(cfg)
         for c in color_paths:
             key, rule = match_color_rule(c.get("color"), rules)
+            if rule.get("seq") is None:
+                continue
             c["_rule"] = rule
             c["_rule_key"] = key
             (cuts if int(rule["tool"]) == 1 else crease).append(c)
 
     if not crease and not cuts:
+        if use_colors:
+            raise RuntimeError("no Cut paths found (all colours may have Order=none)")
         raise RuntimeError("no Cut paths found")
 
     knife = float(cfg.get('knife', 0.30))
