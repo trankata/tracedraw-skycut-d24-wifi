@@ -137,6 +137,16 @@ nominal: a 20 mm slit stays 20 mm.
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
 
+### Add marks and empty Cut
+
+**Add marks** first checks that the `Cut` layer exists and has objects.
+If it does not, it shows `No objects in Cut. Select paths and press Move
+to Cut first.` and does **not** create Mark/Print/Cut layers. The layers
+are created only when marks can actually be added.
+
+The form also shows the short workflow:
+`1) Select paths and press Move to Cut   2) Add marks   3) Send D24`.
+
 ### Move to Cut
 
 The main CameraCut form has a **Move to Cut** button. Select the paths in

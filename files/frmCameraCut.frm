@@ -189,6 +189,14 @@ Begin VB.Form frmCameraCut
       Top             =   3240
       Width           =   2000
    End
+   Begin VB.Label lblHint
+      Caption         =   "1) Select paths and press Move to Cut   2) Add marks   3) Send D24"
+      Height          =   255
+      Left            =   240
+      TabIndex        =   26
+      Top             =   6360
+      Width           =   7200
+   End
    Begin VB.CheckBox chkUseColors
       Caption         =   "Use per-colour settings"
       Height          =   300

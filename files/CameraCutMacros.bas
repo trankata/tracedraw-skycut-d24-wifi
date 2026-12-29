@@ -64,12 +64,18 @@ Public Sub AddCameraCutMarks(dist As Double, arm As Double, thick As Double, tri
     Dim x0 As Double, y0 As Double, x1 As Double, y1 As Double
     Dim has As Boolean
 
-    Set markLayer = EL("Mark")
-    Set cutLayer = EL("Cut")
-    Set printLayer = EL("Print")
-    OL markLayer, cutLayer, printLayer
-    If markLayer.Shapes.Count > 0 Then MsgBox "Remove marks first.": Exit Sub
-    CL markLayer
+    Set markLayer = FL("Mark")
+    If Not markLayer Is Nothing Then
+        If markLayer.Shapes.Count > 0 Then
+            MsgBox "Remove marks first."
+            Exit Sub
+        End If
+    End If
+    Set cutLayer = FL("Cut")
+    If cutLayer Is Nothing Then
+        MsgBox "No objects in Cut. Select paths and press Move to Cut first."
+        Exit Sub
+    End If
 
     has = False
     For Each sh In cutLayer.Shapes
@@ -80,9 +86,15 @@ Public Sub AddCameraCutMarks(dist As Double, arm As Double, thick As Double, tri
         has = True
     Next sh
     If Not has Then
-        MsgBox "No objects in Cut."
+        MsgBox "No objects in Cut. Select paths and press Move to Cut first."
         Exit Sub
     End If
+
+    Set markLayer = EL("Mark")
+    Set cutLayer = EL("Cut")
+    Set printLayer = EL("Print")
+    OL markLayer, cutLayer, printLayer
+    CL markLayer
 
     Dim left As Double, right As Double, bottom As Double, top As Double
     left = x0 - dist: right = x1 + dist

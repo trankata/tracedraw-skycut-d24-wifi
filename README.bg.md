@@ -117,6 +117,16 @@ Watcher-ът се стартира веднага. При следващ login �
 `FS`/`VS` и D24 ползва настройките от панела си. Ако искаш стойностите от
 конфига, сложи `false`.
 
+## Add marks при празен Cut
+
+**Add marks** първо проверява дали слоят `Cut` съществува и има обекти.
+Ако няма, показва `No objects in Cut. Select paths and press Move to Cut
+first.` и **не създава** Mark/Print/Cut слоеве. Слоевете се създават само
+когато реално могат да се добавят маркери.
+
+Във формата има и кратък ред:
+`1) Select paths and press Move to Cut   2) Add marks   3) Send D24`.
+
 ## Move to Cut
 
 В главната CameraCut форма има бутон **Move to Cut**. Селектирай пътищата

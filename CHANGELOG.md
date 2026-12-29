@@ -2,6 +2,9 @@
 
 ## 2026-12-29
 
+- Add marks no longer creates Mark/Cut/Print layers when Cut has no
+  objects; added a workflow hint in the form.
+
 - Added the Move to Cut button in CameraCut; it moves the selection to
   the Cut layer.
 
