@@ -122,6 +122,21 @@ Public Sub AddCameraCutMarks(dist As Double, arm As Double, thick As Double, tri
 End Sub
 
 
+
+Public Sub CreateCameraCutLayers()
+    Dim markLayer As Object, cutLayer As Object, printLayer As Object
+    Set markLayer = EL("Mark")
+    Set cutLayer = EL("Cut")
+    Set printLayer = EL("Print")
+    OL markLayer, cutLayer, printLayer
+    markLayer.Visible = True
+    markLayer.Printable = True
+    cutLayer.Visible = True
+    cutLayer.Printable = False
+    printLayer.Visible = True
+    printLayer.Printable = True
+End Sub
+
 Public Sub MoveSelectionToCut()
     Dim cutLayer As Object, sh As Object
     If ActiveSelectionRange.Count = 0 Then

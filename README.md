@@ -147,6 +147,10 @@ are created only when marks can actually be added.
 The form also shows the short workflow:
 `1) Select paths and press Move to Cut   2) Add marks   3) Send D24`.
 
+The **Create layers** button creates `Mark`, `Cut` and `Print` in that order
+(Mark on top, Cut middle, Print bottom) without adding marks. It does not
+delete existing objects.
+
 ### Move to Cut
 
 The main CameraCut form has a **Move to Cut** button. Select the paths in

@@ -181,6 +181,14 @@ Begin VB.Form frmCameraCut
       Top             =   4920
       Width           =   1800
    End
+   Begin VB.CommandButton cmdCreateLayers
+      Caption         =   "Create layers"
+      Height          =   375
+      Left            =   2280
+      TabIndex        =   27
+      Top             =   4920
+      Width           =   1800
+   End
    Begin VB.Label lblMode
       Caption         =   "Mode"
       Height          =   255
@@ -289,4 +297,8 @@ End Sub
 
 Private Sub cmdToCut_Click()
     MoveSelectionToCut
+End Sub
+
+Private Sub cmdCreateLayers_Click()
+    CreateCameraCutLayers
 End Sub

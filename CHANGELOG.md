@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Added a Create layers button for Mark/Cut/Print.
+
 - Add marks no longer creates Mark/Cut/Print layers when Cut has no
   objects; added a workflow hint in the form.
 

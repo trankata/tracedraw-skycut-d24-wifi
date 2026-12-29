@@ -127,6 +127,10 @@ first.` и **не създава** Mark/Print/Cut слоеве. Слоевете
 Във формата има и кратък ред:
 `1) Select paths and press Move to Cut   2) Add marks   3) Send D24`.
 
+Бутонът **Create layers** създава `Mark`, `Cut` и `Print` в този ред
+(Mark отгоре, Cut по средата, Print отдолу), без да добавя маркери. Не
+трие съществуващи обекти.
+
 ## Move to Cut
 
 В главната CameraCut форма има бутон **Move to Cut**. Селектирай пътищата
