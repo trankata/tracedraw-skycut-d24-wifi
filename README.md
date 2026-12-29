@@ -137,6 +137,13 @@ nominal: a 20 mm slit stays 20 mm.
 speed settings. Set it to `false` to use `crease_force`/`cut_force` and the
 speeds from this file.
 
+### Move to Cut
+
+The main CameraCut form has a **Move to Cut** button. Select the paths in
+TraceDraw and press it: every selected object is moved into the `Cut`
+layer. If the layer does not exist it is created; if nothing is selected a
+message is shown. This only moves the objects; it does not create a contour.
+
 ### Settings in TraceDraw
 
 The main CameraCut form has the two mode checkboxes:

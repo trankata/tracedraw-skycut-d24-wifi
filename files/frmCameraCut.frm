@@ -173,6 +173,14 @@ Begin VB.Form frmCameraCut
       Top             =   4440
       Width           =   1800
    End
+   Begin VB.CommandButton cmdToCut
+      Caption         =   "Move to Cut"
+      Height          =   375
+      Left            =   240
+      TabIndex        =   25
+      Top             =   4920
+      Width           =   1800
+   End
    Begin VB.Label lblMode
       Caption         =   "Mode"
       Height          =   255
@@ -269,4 +277,8 @@ End Sub
 
 Private Sub cmdSettings_Click()
     If chkUseColors.Value = True Then frmSettings.Show 0
+End Sub
+
+Private Sub cmdToCut_Click()
+    MoveSelectionToCut
 End Sub

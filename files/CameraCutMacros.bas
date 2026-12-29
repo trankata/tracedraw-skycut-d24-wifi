@@ -109,6 +109,19 @@ Public Sub AddCameraCutMarks(dist As Double, arm As Double, thick As Double, tri
     printLayer.Printable = True
 End Sub
 
+
+Public Sub MoveSelectionToCut()
+    Dim cutLayer As Object, sh As Object
+    If ActiveSelectionRange.Count = 0 Then
+        MsgBox "Select objects first."
+        Exit Sub
+    End If
+    Set cutLayer = EL("Cut")
+    For Each sh In ActiveSelectionRange
+        sh.MoveToLayer cutLayer
+    Next sh
+End Sub
+
 Public Sub RemoveCameraCutMarks()
     Dim markLayer As Object, cutLayer As Object
     Set markLayer = FL("Mark")

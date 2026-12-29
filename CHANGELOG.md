@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+- Added the Move to Cut button in CameraCut; it moves the selection to
+  the Cut layer.
+
 ## 2026-12-26
 
 - Moved the per-colour/machine mode checkboxes to the main CameraCut form;
